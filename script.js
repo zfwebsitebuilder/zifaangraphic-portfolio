@@ -316,12 +316,10 @@
     fillStory(project);
 
     modalGallery.innerHTML = '';
-    (project.images || []).forEach(function (src, i) {
-      var image = document.createElement('img');
-      image.src = src;
-      image.alt = project.title + ' image ' + (i + 1);
-      image.loading = 'lazy';
-      modalGallery.appendChild(image);
+    var gallery = project.gallery || project.images || [];
+    gallery.forEach(function (src, i) {
+      if (!src) { return; }
+      modalGallery.appendChild(createMediaItem(String(src).trim(), project.title, i));
     });
 
     modal.hidden = false;
@@ -335,6 +333,75 @@
         backTop.focus();
       });
     });
+  }
+
+  /* ---------- Gallery items: image, YouTube, Vimeo or video file ---------- */
+  function getYouTubeId(url) {
+    var match = url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/))([A-Za-z0-9_-]{11})/i);
+    return match ? match[1] : null;
+  }
+
+  function getVimeoInfo(url) {
+    var match = url.match(/vimeo\.com\/(?:.*?\/)?(?:video\/)?(\d+)(?:\/([a-f0-9]+))?/i);
+    if (!match) { return null; }
+    var hash = match[2] || (url.match(/[?&]h=([a-f0-9]+)/i) || [])[1] || '';
+    return { id: match[1], hash: hash };
+  }
+
+  function isVideoFile(url) {
+    return /\.(mp4|webm|mov)(\?|#|$)/i.test(url);
+  }
+
+  function makeFrame(embedUrl, label) {
+    var frame = document.createElement('div');
+    frame.className = 'media-frame';
+    var iframe = document.createElement('iframe');
+    iframe.src = embedUrl;
+    iframe.title = label;
+    iframe.loading = 'lazy';
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen');
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    frame.appendChild(iframe);
+    return frame;
+  }
+
+  function createMediaItem(src, title, index) {
+    var label = title + ' media ' + (index + 1);
+
+    if (/youtube\.com|youtu\.be|youtube-nocookie\.com/i.test(src)) {
+      var ytId = getYouTubeId(src);
+      if (ytId) {
+        return makeFrame('https://www.youtube-nocookie.com/embed/' + ytId + '?rel=0', label);
+      }
+    }
+
+    if (/vimeo\.com/i.test(src)) {
+      var vimeo = getVimeoInfo(src);
+      if (vimeo) {
+        var vimeoUrl = 'https://player.vimeo.com/video/' + vimeo.id + '?dnt=1' + (vimeo.hash ? '&h=' + vimeo.hash : '');
+        return makeFrame(vimeoUrl, label);
+      }
+    }
+
+    if (isVideoFile(src)) {
+      var box = document.createElement('div');
+      box.className = 'media-frame';
+      var video = document.createElement('video');
+      video.src = src;
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      video.setAttribute('aria-label', label);
+      box.appendChild(video);
+      return box;
+    }
+
+    var image = document.createElement('img');
+    image.src = src;
+    image.alt = title + ' image ' + (index + 1);
+    image.loading = 'lazy';
+    return image;
   }
 
   /* ---------- Challenge, Approach, Deliverables ---------- */
