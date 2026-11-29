@@ -72,17 +72,33 @@
     },
     {
       "id": "tiktok-social-campaign",
-      "title": "Creator Campaign Visuals",
-      "client": "TikTok",
-      "category": "Digital",
-      "role": "Art Director",
-      "year": "2025",
-      "description": "SAMPLE PROJECT. Replace this text with your own story. A set of digital visuals for a creator campaign, designed to stay sharp on small phone screens and bigger event screens. Add your real project details here.",
-      "thumbnail": "https://placehold.co/1200x800/EDEDE9/111111?text=TikTok+Thumbnail",
+      "title": "Singapore Badminton Open 2024 - Event Branding & Key Visuals",
+      "client": "Singapore Badminton Open",
+      "category": "Events",
+      "role": "Senior Graphic Designer",
+      "year": "2024",
+      "description": "Dynamic tournament key visuals and full-venue arena branding for an international badminton championship.",
+      "challenge": "Create a high-impact visual identity for an international badminton tournament that captures the speed of the sport and works across arena branding, digital screens, and public promotions.",
+      "approach": "Developed a dynamic key visual centered on motion, court geometry, and sharp contrast. Adapted the core artwork into a cohesive system for stadium banners, media backdrops, ticketing, and social media rollouts.",
+      "deliverables": [
+        "Tournament Key Visual",
+        "Arena & Court-Side Branding",
+        "Media Wall Backdrops",
+        "Outdoor Posters",
+        "Digital Campaign Assets"
+      ],
+      "thumbnail": "images/sbo-cover-mx22w9phv50.jpg",
       "images": [
-        "https://placehold.co/1200x800/EDEDE9/111111?text=TikTok+Image+1",
-        "https://placehold.co/1200x800/DEDEDA/111111?text=TikTok+Image+2",
-        "https://placehold.co/1200x800/EDEDE9/111111?text=TikTok+Image+3"
+        "images/sbo-01-mx22wlv9ks1.jpg",
+        "images/sbo-02-mx22wn84hk3.jpg",
+        "images/sbo-03-mx22wo0uj4g.jpg",
+        "images/sbo-04-mx22wpa65bj.jpg",
+        "images/sbo-05-mx22wq60h5k.jpg",
+        "images/sbo-06-mx22wrgigv0.jpg",
+        "images/sbo-07-mx22wswtlb3.jpg",
+        "images/sbo-08-mx22wu7v438.jpg",
+        "images/sbo-09-mx22wvl5e51.jpg",
+        "images/sbo-010-mx22wwe4zbf.jpg"
       ]
     },
     {
