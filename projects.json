@@ -1,17 +1,30 @@
 {
   "showClientFilter": true,
-  "filterClients": ["McDonald's", "Marina Bay Sands", "TikTok", "Fresh Events Asia"],
-
+  "filterClients": [
+    "McDonald's",
+    "Marina Bay Sands",
+    "TikTok",
+    "Fresh Events Asia"
+  ],
   "projects": [
     {
       "id": "mcdonalds-brand-refresh",
-      "title": "Seasonal Brand Campaign",
-      "client": "McDonald's",
-      "category": "Branding",
+      "title": "The Music Run - Global Event Rebrand & Visual Identity",
+      "client": "Fresh Events Asia",
+      "category": "Events",
       "role": "Art Director",
-      "year": "2024",
-      "description": "SAMPLE PROJECT. Replace this text with your own story. A seasonal campaign look that kept the brand bold and friendly across menu boards, packaging and in-store displays. Describe your goal, your idea and the result here.",
-      "thumbnail": "https://placehold.co/1200x800/EAEAE6/111111?text=McDonald%27s+Thumbnail",
+      "year": "2026",
+      "description": "A high-energy visual rebrand and modular event identity system built for an international running and music festival across multiple host cities.",
+      "challenge": "Refresh the visual identity for an international running and music festival so it feels modern, high-energy, and adaptable across multiple host cities and physical touchpoints.",
+      "approach": "Built a bold modular graphic system combining kinetic typography, vibrant color blocking, and clear wayfinding rules. Designed the visual language to scale smoothly from digital promo assets to massive outdoor stage structures and runner kits.",
+      "deliverables": [
+        "Rebrand Visual Identity",
+        "Key Visuals",
+        "Event Signage & Wayfinding",
+        "Stage & Archway Graphics",
+        "Runner Merchandise & Social Media Templates"
+      ],
+      "thumbnail": "images/the-music-run-sg-mx1tzmwnwab.jpg",
       "images": [
         "https://placehold.co/1200x800/EAEAE6/111111?text=McDonald%27s+Image+1",
         "https://placehold.co/1200x800/DCDCD7/111111?text=McDonald%27s+Image+2",
