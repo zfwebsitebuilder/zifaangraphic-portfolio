@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Zifaan Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Urbanist:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #F8F8F6;
+      --text: #111111;
+      --muted: #6a6a65;
+      --border: #E2E2DF;
+      --card: #FFFFFF;
+      --soft: #F1F1EE;
+      --danger: #B42318;
+      --danger-soft: #FDECEA;
+      --success: #1E7B47;
+      --success-soft: #E6F4EC;
+      --warn: #8A5A00;
+      --warn-soft: #FFF4DB;
+      --font-title: 'Urbanist', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --radius: 12px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    [hidden] { display: none !important; }
+
+    h1, h2, h3 {
+      font-family: var(--font-title);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    button { font: inherit; color: inherit; cursor: pointer; }
+    a { color: inherit; }
+
+    :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.15s var(--ease), background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .btn:hover { border-color: var(--text); }
+    .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-primary { background: var(--text); color: #fff; border-color: var(--text); }
+    .btn-primary:hover { background: #2b2b2b; }
+    .btn-danger { color: var(--danger); }
+    .btn-danger:hover { border-color: var(--danger); background: var(--danger-soft); }
+    .btn-sm { padding: 7px 13px; font-size: 13px; }
+    .btn-lg { padding: 13px 24px; font-size: 15px; }
+
+    .icon-btn {
+      width: 34px; height: 34px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 15px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--text); }
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    /* ---------- Form fields ---------- */
+    label.field { display: block; margin-bottom: 18px; }
+    .field-label {
+      display: block;
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .field-label small { font-family: var(--font-body); font-weight: 400; color: var(--muted); letter-spacing: 0; }
+    input[type="text"], input[type="password"], input[type="url"], select, textarea {
+      width: 100%;
+      font: inherit;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    textarea { resize: vertical; min-height: 96px; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--text);
+      box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.07);
+    }
+    .hint { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+
+    /* Toggle switch */
+    .switch { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
+    .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .switch-track {
+      width: 46px; height: 26px;
+      border-radius: 999px;
+      background: #D5D5D1;
+      position: relative;
+      transition: background 0.2s;
+      flex: 0 0 auto;
+    }
+    .switch-track::after {
+      content: '';
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: transform 0.25s var(--ease);
+    }
+    .switch input:checked + .switch-track { background: var(--text); }
+    .switch input:checked + .switch-track::after { transform: translateX(20px); }
+    .switch input:focus-visible + .switch-track { outline: 2px solid var(--text); outline-offset: 2px; }
+    .switch-text { font-family: var(--font-title); font-weight: 700; }
+
+    /* ---------- Login ---------- */
+    .login {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: 0 20px 50px rgba(17,17,17,0.06);
+    }
+    .brand { font-family: var(--font-title); font-weight: 800; font-size: 22px; letter-spacing: 0.08em; }
+    .brand span { font-weight: 600; letter-spacing: 0; color: var(--muted); font-size: 15px; margin-left: 6px; }
+    .login-card h1 { font-size: 28px; margin: 26px 0 8px; }
+    .login-card p.lead { color: var(--muted); margin: 0 0 24px; }
+    .login-card .btn { width: 100%; }
+    .login-error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      margin: 0 0 16px;
+    }
+
+    /* ---------- App layout ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248,248,246,0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .topbar .brand { font-size: 18px; }
+    .spacer { flex: 1 1 auto; }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .status-chip::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .status-chip.is-dirty { background: var(--warn-soft); color: var(--warn); }
+    .status-chip.is-busy { background: var(--soft); color: var(--text); }
+
+    .tabs {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .tab {
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 16px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.is-active { color: var(--text); border-bottom-color: var(--text); }
+
+    main.panel-wrap { max-width: 1100px; margin: 0 auto; padding: 32px 24px 100px; }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .panel-head h2 { font-size: 30px; }
+    .panel-head p { margin: 6px 0 0; color: var(--muted); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 20px;
+    }
+    .card h3 { font-size: 19px; margin-bottom: 6px; }
+    .card > p.sub { margin: 0 0 18px; color: var(--muted); }
+
+    /* ---------- Project list ---------- */
+    .p-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .p-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px 10px 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .p-item:hover { border-color: #cfcfca; box-shadow: 0 6px 18px rgba(17,17,17,0.04); }
+    .p-thumb {
+      width: 96px; height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      flex: 0 0 auto;
+    }
+    .p-num { font-family: var(--font-title); font-weight: 700; color: var(--muted); width: 22px; text-align: center; flex: 0 0 auto; }
+    .p-info { flex: 1 1 auto; min-width: 0; }
+    .p-title { font-family: var(--font-title); font-weight: 800; font-size: 17px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .p-meta { color: var(--muted); font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .p-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+    .empty {
+      padding: 40px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--text);
+      color: #fff;
+    }
+    .badge-soft { background: var(--warn-soft); color: var(--warn); }
+
+    /* ---------- Tags (client filter) ---------- */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; min-height: 38px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-title);
+      font-weight: 700;
+      padding: 5px 6px 5px 14px;
+      border-radius: 999px;
+      background: var(--text);
+      color: #fff;
+    }
+    .tag button {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      font-size: 12px;
+      line-height: 1;
+    }
+    .tag button:hover { background: rgba(255,255,255,0.3); }
+    .tag button:disabled { opacity: 0.3; cursor: not-allowed; }
+    .add-row { display: flex; gap: 8px; }
+    .add-row input { flex: 1 1 auto; }
+    .suggest { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .suggest-btn {
+      font-family: var(--font-title);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px dashed #c9c9c4;
+      background: var(--card);
+    }
+    .suggest-btn:hover { border-style: solid; border-color: var(--text); }
+
+    .notice {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    /* ---------- Editor drawer ---------- */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(17,17,17,0.35);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .drawer {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      z-index: 41;
+      width: min(760px, 100%);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.35s var(--ease);
+      box-shadow: -20px 0 60px rgba(17,17,17,0.12);
+    }
+    .drawer-open .drawer { transform: none; }
+    .drawer-open .drawer-backdrop { opacity: 1; }
+    .drawer-head, .drawer-foot {
+      flex: 0 0 auto;
+      padding: 16px 26px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+    }
+    .drawer-head { border-bottom: 1px solid var(--border); }
+    .drawer-head h2 { font-size: 22px; flex: 1 1 auto; }
+    .drawer-foot { border-top: 1px solid var(--border); justify-content: flex-end; }
+    .drawer-body { flex: 1 1 auto; overflow-y: auto; padding: 26px; }
+    .form-section {
+      font-family: var(--font-title);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 30px 0 14px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .form-section:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+
+    .cover-box { display: flex; gap: 16px; align-items: flex-start; }
+    .cover-preview {
+      width: 180px; height: 120px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      flex: 0 0 auto;
+    }
+    .cover-fields { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+
+    .dropzone {
+      border: 1.5px dashed #c9c9c4;
+      border-radius: 12px;
+      padding: 22px;
+      text-align: center;
+      background: var(--card);
+      color: var(--muted);
+      transition: border-color 0.2s, background 0.2s;
+      margin-bottom: 14px;
+    }
+    .dropzone.is-over { border-color: var(--text); background: var(--soft); }
+    .dropzone strong { color: var(--text); font-family: var(--font-title); }
+    .dropzone .btn { margin-top: 10px; }
+
+    .g-list { display: flex; flex-direction: column; gap: 8px; }
+    .g-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+    }
+    .g-thumb { width: 84px; height: 56px; object-fit: cover; border-radius: 6px; background: var(--soft); flex: 0 0 auto; }
+    .g-path { flex: 1 1 auto; min-width: 0; font-size: 13px; word-break: break-all; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .g-actions { display: flex; gap: 4px; flex: 0 0 auto; flex-wrap: wrap; justify-content: flex-end; }
+
+    .optimize { margin-top: 10px; font-size: 13.5px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+
+    /* ---------- Toasts ---------- */
+    .toasts {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(520px, calc(100% - 32px));
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--text);
+      color: #fff;
+      padding: 13px 16px;
+      border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.2);
+      font-size: 14px;
+      animation: toastIn 0.3s var(--ease);
+    }
+    .toast.success { background: var(--success); }
+    .toast.error { background: var(--danger); }
+    .toast-msg { flex: 1 1 auto; }
+    .toast-msg a { color: #fff; font-weight: 600; }
+    .toast-close { background: none; border: none; color: #fff; opacity: 0.7; font-size: 16px; line-height: 1; padding: 2px; }
+    .toast-close:hover { opacity: 1; }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    .spinner {
+      width: 14px; height: 14px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      display: inline-block;
+      animation: spin 0.7s linear infinite;
+      flex: 0 0 auto;
+      margin-top: 2px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 720px) {
+      .topbar-inner { padding: 10px 16px; }
+      .tabs { padding: 0 12px; }
+      main.panel-wrap { padding: 24px 16px 100px; }
+      .row { grid-template-columns: 1fr; }
+      .p-item { flex-wrap: wrap; }
+      .p-num { display: none; }
+      .p-actions { width: 100%; justify-content: flex-end; }
+      .cover-box { flex-direction: column; }
+      .cover-preview { width: 100%; height: 180px; }
+      .drawer-body { padding: 20px 16px; }
+      .drawer-head, .drawer-foot { padding: 14px 16px; }
+      .card { padding: 20px 16px; }
+      .g-item { flex-wrap: wrap; }
+      .g-actions { width: 100%; }
+      .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================= LOGIN ======================= -->
+  <section class="login" id="login-screen">
+    <form class="login-card" id="login-form" autocomplete="off">
+      <div class="brand">ZIFAAN <span>Admin</span></div>
+      <h1>Welcome back</h1>
+      <p class="lead">Paste your GitHub access token to manage your website.</p>
+
+      <p class="login-error" id="login-error" hidden></p>
+
+      <label class="field">
+        <span class="field-label">GitHub Access Token</span>
+        <input type="password" id="token-input" placeholder="github_pat_..." spellcheck="false" required>
+        <p class="hint">Saved only in this browser. Use Log out on shared computers.</p>
+      </label>
+
+      <button type="submit" class="btn btn-primary btn-lg" id="login-btn">Unlock Dashboard</button>
+    </form>
+  </section>
+
+  <!-- ======================= APP ======================= -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">ZIFAAN <span class="hide-sm">Admin</span></div>
+        <span class="status-chip" id="status-chip">Up to date</span>
+        <div class="spacer"></div>
+        <a class="btn btn-sm hide-sm" id="view-site" href="./" target="_blank" rel="noopener">View Site ↗</a>
+        <button type="button" class="btn btn-sm" id="discard-btn">Discard Changes</button>
+        <button type="button" class="btn btn-sm" id="logout-btn">Log out</button>
+        <button type="button" class="btn btn-primary" id="publish-btn">Save &amp; Publish to Website</button>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab is-active" data-tab="projects" role="tab">Projects</button>
+        <button type="button" class="tab" data-tab="filter" role="tab">Client Filter</button>
+        <button type="button" class="tab" data-tab="text" role="tab">Site Text</button>
+      </nav>
+    </header>
+
+    <main class="panel-wrap">
+
+      <!-- Projects -->
+      <section id="tab-projects" class="tab-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Projects</h2>
+            <p id="project-count">0 projects</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="add-project-btn">+ Add Project</button>
+        </div>
+        <ul class="p-list" id="project-list"></ul>
+      </section>
+
+      <!-- Client filter -->
+      <section id="tab-filter" class="tab-panel" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>Client Filter</h2>
+            <p>Choose which client buttons appear above your work.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Show client filter</h3>
+          <p class="sub">Turn this off to hide the whole client row on your website.</p>
+          <label class="switch">
+            <input type="checkbox" id="show-filter">
+            <span class="switch-track"></span>
+            <span class="switch-text" id="show-filter-text">ON</span>
+          </label>
+        </div>
+
+        <div class="card">
+          <h3>Client buttons</h3>
+          <p class="sub">Only these clients get a button, in this order. Use ‹ › to reorder.</p>
+          <div class="notice" id="tags-empty-note" hidden>The list is empty, so the website will show a button for every client in your projects.</div>
+          <div class="tags" id="tag-list"></div>
+          <div class="add-row">
+            <input type="text" id="tag-input" placeholder="Type a client name, e.g. Etihad Airways">
+            <button type="button" class="btn" id="tag-add-btn">Add</button>
+          </div>
+          <div id="suggest-wrap" hidden>
+            <p class="hint">Clients from your projects (click to add):</p>
+            <div class="suggest" id="suggest-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Site text -->
+      <section id="tab-text" class="tab-panel" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>Site Text</h2>
+            <p>Edit the words on your homepage. The design stays the same.</p>
+          </div>
+        </div>
+        <div class="notice" id="text-warning" hidden></div>
+
+        <div class="card">
+          <h3>Hero</h3>
+          <p class="sub">The big intro at the top of your website.</p>
+          <label class="field">
+            <span class="field-label">Hero Title</span>
+            <input type="text" id="t-hero-title" data-text-field>
+          </label>
+          <label class="field">
+            <span class="field-label">Hero Bio</span>
+            <textarea id="t-hero-text" rows="3" data-text-field></textarea>
+          </label>
+        </div>
+
+        <div class="card">
+          <h3>About</h3>
+          <p class="sub">Your About section.</p>
+          <label class="field">
+            <span class="field-label">About Lead <small>(the large first sentence)</small></span>
+            <textarea id="t-about-lead" rows="2" data-text-field></textarea>
+          </label>
+          <label class="field">
+            <span class="field-label">About Bio <small>(leave an empty line between paragraphs)</small></span>
+            <textarea id="t-about-bio" rows="7" data-text-field></textarea>
+          </label>
+          <label class="field">
+            <span class="field-label">Selected Clients <small>(one client per line)</small></span>
+            <textarea id="t-clients" rows="6" data-text-field></textarea>
+          </label>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ======================= PROJECT EDITOR ======================= -->
+  <div id="editor" hidden>
+    <div class="drawer-backdrop" id="editor-backdrop"></div>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+      <div class="drawer-head">
+        <h2 id="editor-title">Edit Project</h2>
+        <button type="button" class="icon-btn" id="editor-x" aria-label="Close">✕</button>
+      </div>
+
+      <div class="drawer-body" id="editor-body">
+        <div class="form-section">Basics</div>
+        <label class="field">
+          <span class="field-label">Project Title *</span>
+          <input type="text" id="f-title" data-edit>
+        </label>
+        <div class="row">
+          <label class="field">
+            <span class="field-label">Client</span>
+            <input type="text" id="f-client" list="client-options" data-edit>
+            <datalist id="client-options"></datalist>
+          </label>
+          <label class="field">
+            <span class="field-label">Category</span>
+            <select id="f-category" data-edit></select>
+          </label>
+        </div>
+        <div class="row">
+          <label class="field">
+            <span class="field-label">Your Role</span>
+            <input type="text" id="f-role" placeholder="e.g. Art Director" data-edit>
+          </label>
+          <label class="field">
+            <span class="field-label">Year</span>
+            <input type="text" id="f-year" placeholder="e.g. 2025" inputmode="numeric" data-edit>
+          </label>
+        </div>
+        <label class="switch" style="margin-bottom: 18px;">
+          <input type="checkbox" id="f-featured" data-edit>
+          <span class="switch-track"></span>
+          <span class="switch-text">Featured project</span>
+        </label>
+
+        <div class="form-section">Story</div>
+        <label class="field">
+          <span class="field-label">Short Description <small>(shown on the project page now)</small></span>
+          <textarea id="f-description" rows="3" data-edit></textarea>
+        </label>
+        <label class="field">
+          <span class="field-label">Challenge</span>
+          <textarea id="f-challenge" rows="3" placeholder="What problem did the client need solved?" data-edit></textarea>
+        </label>
+        <label class="field">
+          <span class="field-label">Approach</span>
+          <textarea id="f-approach" rows="3" placeholder="How did you solve it?" data-edit></textarea>
+        </label>
+        <label class="field">
+          <span class="field-label">Deliverables <small>(one per line)</small></span>
+          <textarea id="f-deliverables" rows="4" placeholder="Key visual&#10;Stage backdrop&#10;Social media kit" data-edit></textarea>
+        </label>
+
+        <div class="form-section">Cover Image</div>
+        <div class="cover-box">
+          <img class="cover-preview" id="cover-preview" alt="Cover preview">
+          <div class="cover-fields">
+            <input type="text" id="f-thumb" placeholder="images/your-cover.jpg" data-edit>
+            <div>
+              <button type="button" class="btn btn-sm" id="cover-upload-btn">Upload Cover</button>
+              <input type="file" id="cover-file" accept="image/*" hidden>
+            </div>
+            <p class="hint">Shown on the project card. Leave empty to use the first gallery image.</p>
+          </div>
+        </div>
+
+        <div class="form-section">Gallery Images</div>
+        <div class="dropzone" id="dropzone">
+          <strong>Drag &amp; drop images here</strong><br>
+          or
+          <br>
+          <button type="button" class="btn btn-sm" id="gallery-upload-btn">Choose Images</button>
+          <input type="file" id="gallery-file" accept="image/*" multiple hidden>
+          <label class="optimize" style="justify-content:center;">
+            <input type="checkbox" id="optimize" checked>
+            Resize big JPG/WebP photos for a faster website (max 2400px)
+          </label>
+        </div>
+        <div class="g-list" id="gallery-list"></div>
+        <div class="add-row" style="margin-top: 12px;">
+          <input type="text" id="g-url" placeholder="Or paste an image link or path, e.g. images/photo.jpg">
+          <button type="button" class="btn" id="g-url-btn">Add</button>
+        </div>
+      </div>
+
+      <div class="drawer-foot">
+        <button type="button" class="btn" id="editor-cancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="editor-save">Save Project</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =====================================================
+     SETTINGS
+     ===================================================== */
+  var CONFIG = {
+    owner: 'zfwebsitebuilder',
+    repo: 'zifaangraphic-portfolio',
+    branch: 'main',
+    projectsPath: 'projects.json',
+    indexPath: 'index.html',
+    imagesDir: 'images',
+    tokenKey: 'zifaan_admin_token',
+    maxImageMB: 25,
+    maxImageSide: 2400
+  };
+
+  var CATEGORIES = ['Branding', 'Print', 'Events', 'Packaging', 'Key Visuals', 'Digital'];
+
+  var API = 'https://api.github.com';
+  var REPO = '/repos/' + CONFIG.owner + '/' + CONFIG.repo;
+  var PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect width='300' height='200' fill='%23EDEDEA'/%3E%3Ctext x='150' y='106' font-family='sans-serif' font-size='14' fill='%23999' text-anchor='middle'%3ENo image%3C/text%3E%3C/svg%3E";
+
+  var S = {
+    token: null,
+    data: null,            // projects.json content
+    projectsSha: null,
+    indexHtml: null,
+    indexSha: null,
+    textOk: true,
+    dirty: { projects: false, index: false },
+    pendingBlobs: {},      // image path -> blob sha (uploaded, not yet published)
+    previews: {},          // image path -> local preview url
+    edit: null,            // project being edited
+    publishing: false
+  };
+
+  /* =====================================================
+     SMALL HELPERS
+     ===================================================== */
+  function $(sel) { return document.querySelector(sel); }
+  function $all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+  function el(tag, props) {
+    var node = document.createElement(tag);
+    if (props) {
+      Object.keys(props).forEach(function (key) {
+        var val = props[key];
+        if (val === null || val === undefined || val === false) { return; }
+        if (key === 'class') { node.className = val; }
+        else if (key === 'text') { node.textContent = val; }
+        else if (key.indexOf('on') === 0) { node.addEventListener(key.slice(2), val); }
+        else if (key === 'disabled' || key === 'checked') { node[key] = !!val; }
+        else { node.setAttribute(key, val === true ? '' : val); }
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var child = arguments[i];
+      if (child === null || child === undefined || child === false) { continue; }
+      node.appendChild(typeof child === 'string' ? document.createTextNode(child) : child);
+    }
+    return node;
+  }
+
+  function clean(text) { return (text || '').replace(/\s+/g, ' ').trim(); }
+
+  function slugify(text) {
+    return (text || '')
+      .toLowerCase()
+      .normalize('NFKD').replace(/[̀-ͯ]/g, '')
+      .replace(/['’]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 50) || 'item';
+  }
+
+  function encodePath(path) { return path.split('/').map(encodeURIComponent).join('/'); }
+
+  function b64ToText(b64) {
+    var bin = atob((b64 || '').replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) { bytes[i] = bin.charCodeAt(i); }
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+
+  function fileToBase64(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result).split(',')[1]); };
+      reader.onerror = function () { reject(new Error('Could not read the file.')); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function rawUrl(path) {
+    return 'https://raw.githubusercontent.com/' + CONFIG.owner + '/' + CONFIG.repo + '/' + CONFIG.branch + '/' + encodePath(path);
+  }
+
+  // Show an image path as a preview (handles new uploads, links and site paths)
+  function setPreview(img, path) {
+    img.onerror = null;
+    if (!path) { img.src = PLACEHOLDER; return; }
+    if (S.previews[path]) { img.src = S.previews[path]; return; }
+    if (/^(https?:|data:|blob:)/i.test(path)) {
+      img.onerror = function () { img.onerror = null; img.src = PLACEHOLDER; };
+      img.src = path;
+      return;
+    }
+    img.onerror = function () {
+      img.onerror = function () { img.onerror = null; img.src = PLACEHOLDER; };
+      img.src = rawUrl(path);
+    };
+    img.src = path;
+  }
+
+  function previewImg(path, cls) {
+    var img = el('img', { class: cls, alt: '', loading: 'lazy' });
+    setPreview(img, path);
+    return img;
+  }
+
+  /* =====================================================
+     NOTIFICATIONS
+     ===================================================== */
+  function toast(message, type, timeout) {
+    var box = $('#toasts');
+    var msg = el('div', { class: 'toast-msg' });
+    if (message instanceof Node) { msg.appendChild(message); } else { msg.textContent = message; }
+    var node = el('div', { class: 'toast ' + (type || '') },
+      type === 'busy' ? el('span', { class: 'spinner' }) : null,
+      msg,
+      el('button', { class: 'toast-close', 'aria-label': 'Close', onclick: function () { node.remove(); } }, '✕')
+    );
+    node._msg = msg;
+    box.appendChild(node);
+    var wait = timeout === undefined ? (type === 'error' ? 9000 : 5000) : timeout;
+    if (wait > 0) { setTimeout(function () { node.remove(); }, wait); }
+    return node;
+  }
+
+  function updateToast(node, message) { if (node && node._msg) { node._msg.textContent = message; } }
+
+  /* =====================================================
+     GITHUB API
+     ===================================================== */
+  function gh(path, options) {
+    options = options || {};
+    var method = options.method || 'GET';
+    var url = API + path;
+    if (method === 'GET') { url += (url.indexOf('?') === -1 ? '?' : '&') + '_=' + Date.now(); }
+
+    var headers = {
+      'Authorization': 'Bearer ' + S.token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+    if (options.body) { headers['Content-Type'] = 'application/json'; }
+
+    return fetch(url, {
+      method: method,
+      headers: headers,
+      body: options.body ? JSON.stringify(options.body) : undefined
+    }).then(function (res) {
+      if (res.ok) { return res.status === 204 ? null : res.json(); }
+      return res.json().catch(function () { return {}; }).then(function (info) {
+        var err = new Error(info.message || res.statusText || 'Request failed');
+        err.status = res.status;
+        throw err;
+      });
+    });
+  }
+
+  function friendlyError(err) {
+    if (!err) { return 'Something went wrong.'; }
+    var msg = String(err.message || '');
+    if (err.status === 401) { return 'Your token is not valid or has expired. Please log out and log in with a new token.'; }
+    if (err.status === 403 && /rate limit/i.test(msg)) { return 'GitHub is limiting requests right now. Please wait a few minutes and try again.'; }
+    if (err.status === 403) { return 'This token is not allowed to do that. Make sure it has "Contents: Read and write" access to the repository.'; }
+    if (err.status === 404) { return 'GitHub could not find the repository or file. Check that your token has access to ' + CONFIG.owner + '/' + CONFIG.repo + '.'; }
+    if (err.status === 409 || err.status === 422) { return 'GitHub rejected the save because the website changed at the same time. Please try Publish again.'; }
+    if (err instanceof TypeError) { return 'Could not reach GitHub. Please check your internet connection.'; }
+    return msg || 'Something went wrong.';
+  }
+
+  function getFile(path) {
+    return gh(REPO + '/contents/' + encodePath(path) + '?ref=' + encodeURIComponent(CONFIG.branch))
+      .then(function (file) {
+        if (file.content) { return { text: b64ToText(file.content), sha: file.sha }; }
+        // Large files: read through the blob API
+        return gh(REPO + '/git/blobs/' + file.sha).then(function (blob) {
+          return { text: b64ToText(blob.content), sha: file.sha };
+        });
+      });
+  }
+
+  function getFileSha(path) {
+    return gh(REPO + '/contents/' + encodePath(path) + '?ref=' + encodeURIComponent(CONFIG.branch))
+      .then(function (file) { return file.sha; });
+  }
+
+  /* =====================================================
+     LOGIN / LOGOUT
+     ===================================================== */
+  function showLoginError(message) {
+    var box = $('#login-error');
+    box.textContent = message;
+    box.hidden = !message;
+  }
+
+  function setLoginBusy(busy) {
+    var btn = $('#login-btn');
+    btn.disabled = busy;
+    btn.textContent = busy ? 'Checking access…' : 'Unlock Dashboard';
+  }
+
+  function login(token) {
+    S.token = token.trim();
+    setLoginBusy(true);
+    showLoginError('');
+
+    return gh(REPO)
+      .then(function (repo) {
+        if (repo.permissions && repo.permissions.push === false) {
+          var e = new Error('This token can read your repository but cannot save to it. Give it "Contents: Read and write" permission.');
+          throw e;
+        }
+        return loadAll();
+      })
+      .then(function () {
+        try { localStorage.setItem(CONFIG.tokenKey, S.token); } catch (e) { /* storage blocked */ }
+        $('#login-screen').hidden = true;
+        $('#app').hidden = false;
+        toast('Connected to ' + CONFIG.owner + '/' + CONFIG.repo, 'success', 3000);
+      })
+      .catch(function (err) {
+        S.token = null;
+        try { localStorage.removeItem(CONFIG.tokenKey); } catch (e) { /* ignore */ }
+        showLoginError(err.status ? friendlyError(err) : err.message);
+      })
+      .then(function () { setLoginBusy(false); });
+  }
+
+  function logout() {
+    if (isDirty() && !confirm('You have changes that are not published yet. Log out and lose them?')) { return; }
+    try { localStorage.removeItem(CONFIG.tokenKey); } catch (e) { /* ignore */ }
+    S.dirty.projects = S.dirty.index = false;
+    window.location.reload();
+  }
+
+  /* =====================================================
+     LOAD DATA FROM GITHUB
+     ===================================================== */
+  function loadAll() {
+    return Promise.all([getFile(CONFIG.projectsPath), getFile(CONFIG.indexPath)])
+      .then(function (files) {
+        var parsed;
+        try { parsed = JSON.parse(files[0].text); }
+        catch (e) { throw new Error('projects.json has a typing mistake and could not be read. Please fix it on GitHub first.'); }
+
+        if (Array.isArray(parsed)) { parsed = { showClientFilter: true, filterClients: [], projects: parsed }; }
+        if (!Array.isArray(parsed.projects)) { parsed.projects = []; }
+
+        S.data = parsed;
+        S.projectsSha = files[0].sha;
+        S.indexHtml = files[1].text;
+        S.indexSha = files[1].sha;
+        S.pendingBlobs = {};
+        S.dirty.projects = false;
+        S.dirty.index = false;
+
+        renderProjects();
+        renderFilter();
+        loadSiteText();
+        updateStatus();
+      });
+  }
+
+  /* =====================================================
+     CHANGE TRACKING
+     ===================================================== */
+  function isDirty() { return S.dirty.projects || S.dirty.index; }
+
+  function markDirty(part) {
+    S.dirty[part] = true;
+    updateStatus();
+  }
+
+  function updateStatus(text) {
+    var chip = $('#status-chip');
+    chip.classList.remove('is-dirty', 'is-busy');
+    if (text) {
+      chip.textContent = text;
+      chip.classList.add('is-busy');
+    } else if (isDirty()) {
+      chip.textContent = 'Unpublished changes';
+      chip.classList.add('is-dirty');
+    } else {
+      chip.textContent = 'Up to date';
+    }
+    $('#publish-btn').disabled = S.publishing;
+    $('#discard-btn').disabled = S.publishing || !isDirty();
+  }
+
+  window.addEventListener('beforeunload', function (event) {
+    if (isDirty()) { event.preventDefault(); event.returnValue = ''; }
+  });
+
+  /* =====================================================
+     TABS
+     ===================================================== */
+  $all('.tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var name = tab.getAttribute('data-tab');
+      $all('.tab').forEach(function (t) { t.classList.toggle('is-active', t === tab); });
+      $all('.tab-panel').forEach(function (panel) { panel.hidden = panel.id !== 'tab-' + name; });
+    });
+  });
+
+  /* =====================================================
+     PROJECTS LIST
+     ===================================================== */
+  function renderProjects() {
+    var list = $('#project-list');
+    var projects = S.data.projects;
+    list.innerHTML = '';
+    $('#project-count').textContent = projects.length + (projects.length === 1 ? ' project' : ' projects') + '. The order here is the order on your website.';
+
+    if (!projects.length) {
+      list.appendChild(el('li', { class: 'empty' }, 'No projects yet. Click "+ Add Project" to create your first one.'));
+      return;
+    }
+
+    projects.forEach(function (p, i) {
+      var cover = p.thumbnail || (p.images || [])[0];
+      list.appendChild(el('li', { class: 'p-item' },
+        el('span', { class: 'p-num' }, String(i + 1)),
+        previewImg(cover, 'p-thumb'),
+        el('div', { class: 'p-info' },
+          el('div', { class: 'p-title' }, p.title || '(Untitled)', p.featured ? el('span', { class: 'badge' }, 'Featured') : null),
+          el('div', { class: 'p-meta' }, [p.client, p.category, p.year].filter(Boolean).join('  ·  ') || 'No details yet')
+        ),
+        el('div', { class: 'p-actions' },
+          el('button', { type: 'button', class: 'icon-btn', title: 'Move up', 'aria-label': 'Move up', disabled: i === 0, onclick: function () { moveProject(i, -1); } }, '↑'),
+          el('button', { type: 'button', class: 'icon-btn', title: 'Move down', 'aria-label': 'Move down', disabled: i === projects.length - 1, onclick: function () { moveProject(i, 1); } }, '↓'),
+          el('button', { type: 'button', class: 'btn btn-sm', onclick: function () { openEditor(i); } }, 'Edit'),
+          el('button', { type: 'button', class: 'btn btn-sm btn-danger', onclick: function () { deleteProject(i); } }, 'Delete')
+        )
+      ));
+    });
+  }
+
+  function moveProject(i, dir) {
+    var list = S.data.projects;
+    var j = i + dir;
+    if (j < 0 || j >= list.length) { return; }
+    var tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+    markDirty('projects');
+    renderProjects();
+  }
+
+  function deleteProject(i) {
+    var p = S.data.projects[i];
+    if (!confirm('Delete "' + (p.title || 'this project') + '"?\n\nIt will be removed from your website when you click Publish. Its images stay in your images folder.')) { return; }
+    S.data.projects.splice(i, 1);
+    markDirty('projects');
+    renderProjects();
+    renderFilter();
+    toast('Project deleted. Click Publish to update your website.', '', 4000);
+  }
+
+  /* =====================================================
+     PROJECT EDITOR
+     ===================================================== */
+  function fillCategoryOptions(current) {
+    var select = $('#f-category');
+    select.innerHTML = '';
+    var options = CATEGORIES.slice();
+    S.data.projects.forEach(function (p) {
+      if (p.category && options.indexOf(p.category) === -1) { options.push(p.category); }
+    });
+    if (current && options.indexOf(current) === -1) { options.push(current); }
+    options.forEach(function (c) { select.appendChild(el('option', { value: c }, c)); });
+    select.value = current || CATEGORIES[0];
+  }
+
+  function fillClientOptions() {
+    var list = $('#client-options');
+    list.innerHTML = '';
+    allProjectClients().forEach(function (c) { list.appendChild(el('option', { value: c })); });
+  }
+
+  function openEditor(index) {
+    var isNew = index === null;
+    var p = isNew ? {} : S.data.projects[index];
+
+    S.edit = {
+      index: index,
+      images: (p.images || []).slice(),
+      changed: false
+    };
+
+    $('#editor-title').textContent = isNew ? 'Add New Project' : 'Edit Project';
+    $('#f-title').value = p.title || '';
+    $('#f-client').value = p.client || '';
+    fillCategoryOptions(p.category);
+    fillClientOptions();
+    $('#f-role').value = p.role || '';
+    $('#f-year').value = p.year || (isNew ? String(new Date().getFullYear()) : '');
+    $('#f-featured').checked = !!p.featured;
+    $('#f-description').value = p.description || '';
+    $('#f-challenge').value = p.challenge || '';
+    $('#f-approach').value = p.approach || '';
+    $('#f-deliverables').value = Array.isArray(p.deliverables) ? p.deliverables.join('\n') : (p.deliverables || '');
+    $('#f-thumb').value = p.thumbnail || '';
+    $('#g-url').value = '';
+    updateCoverPreview();
+    renderGallery();
+
+    var editor = $('#editor');
+    editor.hidden = false;
+    $('#editor-body').scrollTop = 0;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        editor.classList.add('drawer-open');
+        $('#f-title').focus();
+      });
+    });
+  }
+
+  function closeEditor(force) {
+    if (!S.edit) { return; }
+    if (!force && S.edit.changed && !confirm('Close without saving this project?')) { return; }
+    var editor = $('#editor');
+    editor.classList.remove('drawer-open');
+    S.edit = null;
+    setTimeout(function () { editor.hidden = true; }, 350);
+  }
+
+  function updateCoverPreview() {
+    var path = $('#f-thumb').value.trim() || (S.edit && S.edit.images[0]) || '';
+    setPreview($('#cover-preview'), path);
+  }
+
+  function renderGallery() {
+    var box = $('#gallery-list');
+    var images = S.edit.images;
+    var cover = $('#f-thumb').value.trim();
+    box.innerHTML = '';
+
+    if (!images.length) {
+      box.appendChild(el('p', { class: 'hint' }, 'No gallery images yet. They will appear on the project page from top to bottom.'));
+      return;
+    }
+
+    images.forEach(function (path, i) {
+      box.appendChild(el('div', { class: 'g-item' },
+        previewImg(path, 'g-thumb'),
+        el('div', { class: 'g-path' },
+          el('span', null, path),
+          S.pendingBlobs[path] ? el('span', { class: 'badge badge-soft' }, 'New') : null,
+          cover === path ? el('span', { class: 'badge' }, 'Cover') : null
+        ),
+        el('div', { class: 'g-actions' },
+          el('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Move up', disabled: i === 0, onclick: function () { moveImage(i, -1); } }, '↑'),
+          el('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Move down', disabled: i === images.length - 1, onclick: function () { moveImage(i, 1); } }, '↓'),
+          el('button', { type: 'button', class: 'btn btn-sm', onclick: function () { setCover(path); } }, 'Set as cover'),
+          el('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Remove image', title: 'Remove', onclick: function () { removeImage(i); } }, '✕')
+        )
+      ));
+    });
+  }
+
+  function editChanged() { if (S.edit) { S.edit.changed = true; } }
+
+  function moveImage(i, dir) {
+    var list = S.edit.images;
+    var j = i + dir;
+    if (j < 0 || j >= list.length) { return; }
+    var tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+    editChanged();
+    renderGallery();
+    updateCoverPreview();
+  }
+
+  function removeImage(i) {
+    var removed = S.edit.images.splice(i, 1)[0];
+    if ($('#f-thumb').value.trim() === removed) { $('#f-thumb').value = ''; }
+    editChanged();
+    renderGallery();
+    updateCoverPreview();
+  }
+
+  function setCover(path) {
+    $('#f-thumb').value = path;
+    editChanged();
+    renderGallery();
+    updateCoverPreview();
+  }
+
+  function uniqueId(base) {
+    var ids = S.data.projects.map(function (p) { return p.id; });
+    var id = base;
+    var n = 2;
+    while (ids.indexOf(id) !== -1) { id = base + '-' + n; n++; }
+    return id;
+  }
+
+  function saveProject() {
+    var title = $('#f-title').value.trim();
+    if (!title) {
+      toast('Please add a project title.', 'error', 4000);
+      $('#f-title').focus();
+      return;
+    }
+
+    var isNew = S.edit.index === null;
+    var p = Object.assign({}, isNew ? {} : S.data.projects[S.edit.index]);
+
+    function setOptional(key, value) {
+      if (value === '' || value === false || (Array.isArray(value) && !value.length)) { delete p[key]; }
+      else { p[key] = value; }
+    }
+
+    p.title = title;
+    p.client = $('#f-client').value.trim();
+    p.category = $('#f-category').value;
+    setOptional('role', $('#f-role').value.trim());
+    setOptional('year', $('#f-year').value.trim());
+    setOptional('featured', $('#f-featured').checked);
+    setOptional('description', $('#f-description').value.trim());
+    setOptional('challenge', $('#f-challenge').value.trim());
+    setOptional('approach', $('#f-approach').value.trim());
+    setOptional('deliverables', $('#f-deliverables').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean));
+    p.images = S.edit.images.slice();
+    p.thumbnail = $('#f-thumb').value.trim() || p.images[0] || '';
+    if (!p.id) { p.id = uniqueId(slugify(title)); }
+
+    // Keep a tidy, readable order in projects.json
+    var order = ['id', 'title', 'client', 'category', 'role', 'year', 'featured', 'description', 'challenge', 'approach', 'deliverables', 'thumbnail', 'images'];
+    var tidy = {};
+    order.forEach(function (k) { if (p[k] !== undefined) { tidy[k] = p[k]; } });
+    Object.keys(p).forEach(function (k) { if (!(k in tidy)) { tidy[k] = p[k]; } });
+
+    if (isNew) { S.data.projects.unshift(tidy); }
+    else { S.data.projects[S.edit.index] = tidy; }
+
+    markDirty('projects');
+    renderProjects();
+    renderFilter();
+    closeEditor(true);
+    toast(isNew ? 'Project added at the top. Click Publish to put it live.' : 'Project saved. Click Publish to put it live.', 'success', 4000);
+  }
+
+  /* ---------- Image upload ---------- */
+  function loadImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () { resolve({ img: img, url: url }); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('This image could not be opened.')); };
+      img.src = url;
+    });
+  }
+
+  // Makes big JPG/WebP photos smaller so the website stays fast
+  function prepareImage(file) {
+    if (!$('#optimize').checked || !/^image\/(jpeg|webp)$/.test(file.type)) { return Promise.resolve(file); }
+
+    return loadImage(file).then(function (res) {
+      var img = res.img;
+      var w = img.naturalWidth;
+      var h = img.naturalHeight;
+      var scale = Math.min(1, CONFIG.maxImageSide / Math.max(w, h));
+      URL.revokeObjectURL(res.url);
+
+      if (scale === 1 && file.size < 1.5 * 1024 * 1024) { return file; }
+
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.round(w * scale);
+      canvas.height = Math.round(h * scale);
+      var ctx = canvas.getContext('2d');
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      return new Promise(function (resolve) {
+        canvas.toBlob(function (blob) {
+          if (!blob || blob.size >= file.size) { resolve(file); return; }
+          var name = file.name.replace(/\.[^.]+$/, '') + '.jpg';
+          resolve(new File([blob], name, { type: 'image/jpeg' }));
+        }, 'image/jpeg', 0.86);
+      });
+    }).catch(function () { return file; });
+  }
+
+  function makeImagePath(fileName) {
+    var dot = fileName.lastIndexOf('.');
+    var ext = dot > -1 ? fileName.slice(dot + 1).toLowerCase() : 'jpg';
+    if (ext === 'jpeg') { ext = 'jpg'; }
+    var base = slugify(dot > -1 ? fileName.slice(0, dot) : fileName).slice(0, 40);
+    var stamp = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    return CONFIG.imagesDir + '/' + base + '-' + stamp + '.' + ext;
+  }
+
+  function uploadImages(fileList) {
+    var files = Array.prototype.slice.call(fileList || []).filter(function (f) { return /^image\//.test(f.type); });
+    if (!files.length) {
+      toast('Please choose image files (JPG, PNG, WebP, GIF or SVG).', 'error', 5000);
+      return Promise.resolve([]);
+    }
+
+    var progress = toast('Uploading ' + files.length + (files.length === 1 ? ' image…' : ' images…'), 'busy', 0);
+    var done = [];
+
+    var chain = Promise.resolve();
+    files.forEach(function (file, i) {
+      chain = chain.then(function () {
+        updateToast(progress, 'Uploading image ' + (i + 1) + ' of ' + files.length + '…');
+        return prepareImage(file)
+          .then(function (ready) {
+            if (ready.size > CONFIG.maxImageMB * 1024 * 1024) {
+              throw new Error('it is larger than ' + CONFIG.maxImageMB + ' MB');
+            }
+            return fileToBase64(ready).then(function (b64) {
+              return gh(REPO + '/git/blobs', { method: 'POST', body: { content: b64, encoding: 'base64' } });
+            }).then(function (blob) {
+              var path = makeImagePath(ready.name);
+              S.pendingBlobs[path] = blob.sha;
+              S.previews[path] = URL.createObjectURL(ready);
+              done.push(path);
+            });
+          })
+          .catch(function (err) {
+            toast('Could not upload "' + file.name + '": ' + (err.status ? friendlyError(err) : err.message), 'error');
+          });
+      });
+    });
+
+    return chain.then(function () {
+      progress.remove();
+      if (done.length) {
+        toast(done.length + (done.length === 1 ? ' image uploaded.' : ' images uploaded.') + ' Save the project, then Publish to put them live.', 'success', 5000);
+      }
+      return done;
+    });
+  }
+
+  function addGalleryFiles(files) {
+    uploadImages(files).then(function (paths) {
+      if (!paths.length || !S.edit) { return; }
+      S.edit.images = S.edit.images.concat(paths);
+      editChanged();
+      renderGallery();
+      updateCoverPreview();
+    });
+  }
+
+  $('#gallery-upload-btn').addEventListener('click', function () { $('#gallery-file').click(); });
+  $('#gallery-file').addEventListener('change', function (e) { addGalleryFiles(e.target.files); e.target.value = ''; });
+
+  $('#cover-upload-btn').addEventListener('click', function () { $('#cover-file').click(); });
+  $('#cover-file').addEventListener('change', function (e) {
+    var input = e.target;
+    uploadImages(input.files).then(function (paths) {
+      if (paths.length && S.edit) { setCover(paths[0]); }
+    });
+    input.value = '';
+  });
+
+  var dropzone = $('#dropzone');
+  ['dragenter', 'dragover'].forEach(function (type) {
+    dropzone.addEventListener(type, function (e) { e.preventDefault(); dropzone.classList.add('is-over'); });
+  });
+  ['dragleave', 'drop'].forEach(function (type) {
+    dropzone.addEventListener(type, function (e) { e.preventDefault(); dropzone.classList.remove('is-over'); });
+  });
+  dropzone.addEventListener('drop', function (e) {
+    if (e.dataTransfer && e.dataTransfer.files.length) { addGalleryFiles(e.dataTransfer.files); }
+  });
+
+  function addImageByLink() {
+    var value = $('#g-url').value.trim();
+    if (!value) { return; }
+    S.edit.images.push(value);
+    $('#g-url').value = '';
+    editChanged();
+    renderGallery();
+    updateCoverPreview();
+  }
+  $('#g-url-btn').addEventListener('click', addImageByLink);
+  $('#g-url').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addImageByLink(); } });
+
+  $('#f-thumb').addEventListener('input', function () { renderGallery(); updateCoverPreview(); });
+  $all('[data-edit]').forEach(function (field) {
+    field.addEventListener('input', editChanged);
+    field.addEventListener('change', editChanged);
+  });
+
+  $('#add-project-btn').addEventListener('click', function () { openEditor(null); });
+  $('#editor-save').addEventListener('click', saveProject);
+  $('#editor-cancel').addEventListener('click', function () { closeEditor(false); });
+  $('#editor-x').addEventListener('click', function () { closeEditor(false); });
+  $('#editor-backdrop').addEventListener('click', function () { closeEditor(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && S.edit) { closeEditor(false); }
+  });
+
+  /* =====================================================
+     CLIENT FILTER
+     ===================================================== */
+  function allProjectClients() {
+    var seen = {};
+    var out = [];
+    S.data.projects.forEach(function (p) {
+      var c = (p.client || '').trim();
+      if (c && !seen[c.toLowerCase()]) { seen[c.toLowerCase()] = true; out.push(c); }
+    });
+    return out.sort(function (a, b) { return a.localeCompare(b); });
+  }
+
+  function getTags() {
+    if (!Array.isArray(S.data.filterClients)) { S.data.filterClients = []; }
+    return S.data.filterClients;
+  }
+
+  function renderFilter() {
+    var show = S.data.showClientFilter !== false;
+    $('#show-filter').checked = show;
+    $('#show-filter-text').textContent = show ? 'ON' : 'OFF';
+
+    var tags = getTags();
+    var box = $('#tag-list');
+    box.innerHTML = '';
+    tags.forEach(function (name, i) {
+      box.appendChild(el('span', { class: 'tag' },
+        name,
+        el('button', { type: 'button', 'aria-label': 'Move left', title: 'Move left', disabled: i === 0, onclick: function () { moveTag(i, -1); } }, '‹'),
+        el('button', { type: 'button', 'aria-label': 'Move right', title: 'Move right', disabled: i === tags.length - 1, onclick: function () { moveTag(i, 1); } }, '›'),
+        el('button', { type: 'button', 'aria-label': 'Remove ' + name, title: 'Remove', onclick: function () { removeTag(i); } }, '✕')
+      ));
+    });
+    $('#tags-empty-note').hidden = tags.length > 0;
+
+    var lower = tags.map(function (t) { return t.toLowerCase(); });
+    var suggestions = allProjectClients().filter(function (c) { return lower.indexOf(c.toLowerCase()) === -1; });
+    var sbox = $('#suggest-list');
+    sbox.innerHTML = '';
+    suggestions.forEach(function (c) {
+      sbox.appendChild(el('button', { type: 'button', class: 'suggest-btn', onclick: function () { addTag(c); } }, '+ ' + c));
+    });
+    $('#suggest-wrap').hidden = suggestions.length === 0;
+  }
+
+  function addTag(name) {
+    name = (name || '').trim();
+    if (!name) { return; }
+    var tags = getTags();
+    var exists = tags.some(function (t) { return t.toLowerCase() === name.toLowerCase(); });
+    if (exists) { toast('"' + name + '" is already in the list.', '', 3000); return; }
+
+    var known = allProjectClients().some(function (c) { return c.toLowerCase() === name.toLowerCase(); });
+    tags.push(name);
+    markDirty('projects');
+    renderFilter();
+    if (!known) { toast('Added. Note: no project uses "' + name + '" as its client yet, so this button will show no work.', '', 6000); }
+  }
+
+  function removeTag(i) {
+    getTags().splice(i, 1);
+    markDirty('projects');
+    renderFilter();
+  }
+
+  function moveTag(i, dir) {
+    var tags = getTags();
+    var j = i + dir;
+    if (j < 0 || j >= tags.length) { return; }
+    var tmp = tags[i]; tags[i] = tags[j]; tags[j] = tmp;
+    markDirty('projects');
+    renderFilter();
+  }
+
+  $('#show-filter').addEventListener('change', function (e) {
+    S.data.showClientFilter = e.target.checked;
+    $('#show-filter-text').textContent = e.target.checked ? 'ON' : 'OFF';
+    markDirty('projects');
+  });
+
+  $('#tag-add-btn').addEventListener('click', function () { addTag($('#tag-input').value); $('#tag-input').value = ''; });
+  $('#tag-input').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); addTag(e.target.value); e.target.value = ''; }
+  });
+
+  /* =====================================================
+     SITE TEXT (index.html)
+     ===================================================== */
+  var TEXT_PARTS = {
+    heroTitle: '.hero-title',
+    heroText: '.hero-text',
+    aboutLead: '.about-lead',
+    aboutBody: '.about-body',
+    clientList: '.client-list'
+  };
+
+  function parseIndex(html) { return new DOMParser().parseFromString(html, 'text/html'); }
+
+  function loadSiteText() {
+    var doc = parseIndex(S.indexHtml);
+    var missing = [];
+    Object.keys(TEXT_PARTS).forEach(function (k) { if (!doc.querySelector(TEXT_PARTS[k])) { missing.push(TEXT_PARTS[k]); } });
+
+    S.textOk = missing.length === 0;
+    var warn = $('#text-warning');
+    warn.hidden = S.textOk;
+    warn.textContent = S.textOk ? '' : 'Some parts of index.html could not be found (' + missing.join(', ') + '), so text editing is turned off to keep your page safe.';
+    $all('[data-text-field]').forEach(function (f) { f.disabled = !S.textOk; });
+    if (!S.textOk) { return; }
+
+    $('#t-hero-title').value = clean(doc.querySelector('.hero-title').textContent);
+    $('#t-hero-text').value = clean(doc.querySelector('.hero-text').textContent);
+    $('#t-about-lead').value = clean(doc.querySelector('.about-lead').textContent);
+
+    var bio = Array.prototype.slice.call(doc.querySelectorAll('.about-body > p:not(.about-lead)'))
+      .map(function (p) { return clean(p.textContent); })
+      .filter(Boolean);
+    $('#t-about-bio').value = bio.join('\n\n');
+
+    var clients = Array.prototype.slice.call(doc.querySelectorAll('.client-list li'))
+      .map(function (li) { return clean(li.textContent); })
+      .filter(Boolean);
+    $('#t-clients').value = clients.join('\n');
+  }
+
+  $all('[data-text-field]').forEach(function (field) {
+    field.addEventListener('input', function () { markDirty('index'); });
+  });
+
+  // Builds the new index.html: only the text inside these parts changes
+  function buildIndexHtml() {
+    var doc = parseIndex(S.indexHtml);
+
+    doc.querySelector('.hero-title').textContent = clean($('#t-hero-title').value);
+    doc.querySelector('.hero-text').textContent = clean($('#t-hero-text').value);
+    doc.querySelector('.about-lead').textContent = clean($('#t-about-lead').value);
+
+    // About bio paragraphs
+    var body = doc.querySelector('.about-body');
+    Array.prototype.slice.call(body.querySelectorAll(':scope > p:not(.about-lead)')).forEach(function (p) {
+      var next = p.nextSibling;
+      if (next && next.nodeType === 3 && !next.textContent.trim()) { next.remove(); }
+      p.remove();
+    });
+    var anchor = body.querySelector('.mini-title');
+    if (!anchor) {
+      var lead = body.querySelector('.about-lead');
+      anchor = lead ? lead.nextSibling : null;
+    }
+    $('#t-about-bio').value.split(/\n\s*\n/).map(clean).filter(Boolean).forEach(function (text) {
+      var p = doc.createElement('p');
+      p.className = 'reveal';
+      p.textContent = text;
+      body.insertBefore(p, anchor);
+      body.insertBefore(doc.createTextNode('\n          '), anchor);
+    });
+
+    // Selected clients list
+    var ul = doc.querySelector('.client-list');
+    while (ul.firstChild) { ul.removeChild(ul.firstChild); }
+    $('#t-clients').value.split('\n').map(clean).filter(Boolean).forEach(function (name) {
+      var li = doc.createElement('li');
+      li.textContent = name;
+      ul.appendChild(doc.createTextNode('\n            '));
+      ul.appendChild(li);
+    });
+    ul.appendChild(doc.createTextNode('\n          '));
+
+    return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML + '\n';
+  }
+
+  /* =====================================================
+     PUBLISH (one commit for everything)
+     ===================================================== */
+  function collectUsedImages() {
+    var used = {};
+    S.data.projects.forEach(function (p) {
+      if (p.thumbnail) { used[p.thumbnail] = true; }
+      (p.images || []).forEach(function (src) { used[src] = true; });
+    });
+    return Object.keys(S.pendingBlobs).filter(function (path) { return used[path]; });
+  }
+
+  function checkNotChanged(path, knownSha) {
+    return getFileSha(path).then(function (sha) {
+      if (sha !== knownSha) {
+        var ok = confirm(path + ' was changed on GitHub after you opened this dashboard.\n\nPublish anyway and replace it with your version?');
+        if (!ok) { var e = new Error('Publish cancelled. Click "Discard Changes" to load the latest version.'); e.cancelled = true; throw e; }
+      }
+    });
+  }
+
+  function publish() {
+    if (S.publishing) { return; }
+    if (S.edit) { toast('Please save or cancel the project you are editing first.', 'error', 4000); return; }
+    if (!isDirty()) { toast('Everything is already published.', '', 3000); return; }
+
+    if (S.dirty.index && S.textOk) {
+      if (!clean($('#t-hero-title').value)) { toast('The Hero Title cannot be empty.', 'error', 4000); return; }
+    }
+
+    S.publishing = true;
+    updateStatus('Publishing…');
+    var btn = $('#publish-btn');
+    btn.textContent = 'Publishing…';
+    var progress = toast('Checking for changes on GitHub…', 'busy', 0);
+
+    var files = [];
+    var images = collectUsedImages();
+    var newShas = {};
+
+    var steps = Promise.resolve()
+      .then(function () { return S.dirty.projects ? checkNotChanged(CONFIG.projectsPath, S.projectsSha) : null; })
+      .then(function () { return (S.dirty.index && S.textOk) ? checkNotChanged(CONFIG.indexPath, S.indexSha) : null; })
+      .then(function () {
+        if (S.dirty.projects) {
+          files.push({ path: CONFIG.projectsPath, content: JSON.stringify(S.data, null, 2) + '\n' });
+        }
+        if (S.dirty.index && S.textOk) {
+          files.push({ path: CONFIG.indexPath, content: buildIndexHtml() });
+        }
+        updateToast(progress, 'Saving your changes to GitHub…');
+        return Promise.all(files.map(function (f) {
+          return gh(REPO + '/git/blobs', { method: 'POST', body: { content: f.content, encoding: 'utf-8' } })
+            .then(function (blob) { newShas[f.path] = blob.sha; });
+        }));
+      })
+      .then(function () {
+        return gh(REPO + '/git/ref/heads/' + encodeURIComponent(CONFIG.branch));
+      })
+      .then(function (ref) {
+        var parentSha = ref.object.sha;
+        return gh(REPO + '/git/commits/' + parentSha).then(function (parent) {
+          var tree = files.map(function (f) {
+            return { path: f.path, mode: '100644', type: 'blob', sha: newShas[f.path] };
+          }).concat(images.map(function (path) {
+            return { path: path, mode: '100644', type: 'blob', sha: S.pendingBlobs[path] };
+          }));
+          return gh(REPO + '/git/trees', { method: 'POST', body: { base_tree: parent.tree.sha, tree: tree } })
+            .then(function (newTree) {
+              var parts = [];
+              if (S.dirty.projects) { parts.push('projects'); }
+              if (S.dirty.index) { parts.push('site text'); }
+              if (images.length) { parts.push(images.length + ' image' + (images.length === 1 ? '' : 's')); }
+              return gh(REPO + '/git/commits', {
+                method: 'POST',
+                body: {
+                  message: 'Update ' + parts.join(', ') + ' from Admin Dashboard',
+                  tree: newTree.sha,
+                  parents: [parentSha]
+                }
+              });
+            });
+        });
+      })
+      .then(function (commit) {
+        updateToast(progress, 'Publishing…');
+        return gh(REPO + '/git/refs/heads/' + encodeURIComponent(CONFIG.branch), {
+          method: 'PATCH',
+          body: { sha: commit.sha, force: false }
+        });
+      })
+      .then(function () {
+        if (newShas[CONFIG.projectsPath]) { S.projectsSha = newShas[CONFIG.projectsPath]; }
+        if (newShas[CONFIG.indexPath]) {
+          S.indexSha = newShas[CONFIG.indexPath];
+          S.indexHtml = files.filter(function (f) { return f.path === CONFIG.indexPath; })[0].content;
+        }
+        images.forEach(function (path) { delete S.pendingBlobs[path]; });
+        S.dirty.projects = false;
+        S.dirty.index = false;
+        progress.remove();
+
+        var msg = el('span', null,
+          'Published! Your website will update in about 1 to 2 minutes. ',
+          el('a', { href: './', target: '_blank', rel: 'noopener' }, 'View site ↗')
+        );
+        toast(msg, 'success', 9000);
+        renderProjects();
+      })
+      .catch(function (err) {
+        progress.remove();
+        if (err.cancelled) { toast(err.message, '', 6000); return; }
+        toast('Publish failed: ' + friendlyError(err), 'error', 12000);
+      })
+      .then(function () {
+        S.publishing = false;
+        btn.textContent = 'Save & Publish to Website';
+        updateStatus();
+      });
+
+    return steps;
+  }
+
+  /* =====================================================
+     TOP BAR BUTTONS
+     ===================================================== */
+  $('#publish-btn').addEventListener('click', publish);
+  $('#logout-btn').addEventListener('click', logout);
+
+  $('#discard-btn').addEventListener('click', function () {
+    if (!confirm('Throw away all unpublished changes and load the latest version from GitHub?')) { return; }
+    var t = toast('Loading the latest version…', 'busy', 0);
+    loadAll()
+      .then(function () { t.remove(); toast('Changes discarded. You are seeing the latest version.', 'success', 3500); })
+      .catch(function (err) { t.remove(); toast(friendlyError(err), 'error'); });
+  });
+
+  /* =====================================================
+     START
+     ===================================================== */
+  $('#login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var token = $('#token-input').value;
+    if (token.trim()) { login(token); }
+  });
+
+  var savedToken = null;
+  try { savedToken = localStorage.getItem(CONFIG.tokenKey); } catch (e) { /* ignore */ }
+  if (savedToken) { login(savedToken); }
+})();
+</script>
+</body>
+</html>
