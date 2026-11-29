@@ -216,6 +216,80 @@
     return 'https://' + url.replace(/^\/+/, '');
   }
 
+  /* Social icons: line versions from Tabler Icons (MIT License, https://tabler.io/icons).
+     Each icon is a list of drawing paths on a 24 x 24 grid. */
+  var SOCIAL_ICONS = {
+    behance: ['M3 18v-12h4.5a3 3 0 0 1 0 6a3 3 0 0 1 0 6h-4.5', 'M3 12l4.5 0', 'M14 13h7a3.5 3.5 0 0 0 -7 0v2a3.5 3.5 0 0 0 6.64 1', 'M16 6l3 0'],
+    linkedin: ['M8 11v5', 'M8 8v.01', 'M12 16v-5', 'M16 16v-3a2 2 0 1 0 -4 0', 'M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10'],
+    instagram: ['M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10', 'M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0', 'M17 7v.01'],
+    facebook: ['M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3'],
+    whatsapp: ['M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9', 'M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1'],
+    youtube: ['M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8', 'M10 9l5 3l-5 3l0 -6'],
+    dribbble: ['M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0', 'M9 3.6c5 6 7 10.5 7.5 16.2', 'M6.4 19c3.5 -3.5 6 -6.5 14.5 -6.4', 'M3.1 10.75c5 0 9.814 -.38 15.314 -5'],
+    x: ['M4 4l11.733 16h4.267l-11.733 -16l-4.267 0', 'M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772'],
+    globe: ['M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0', 'M3.6 9h16.8', 'M3.6 15h16.8', 'M11.5 3a17 17 0 0 0 0 18', 'M12.5 3a17 17 0 0 1 0 18']
+  };
+
+  // Which icon to use: checks the label first, then the link's website
+  var SOCIAL_RULES = [
+    { icon: 'behance',   words: ['behance'],             hosts: ['behance.net'] },
+    { icon: 'linkedin',  words: ['linkedin'],            hosts: ['linkedin.com', 'lnkd.in'] },
+    { icon: 'instagram', words: ['instagram'],           hosts: ['instagram.com', 'instagr.am'] },
+    { icon: 'facebook',  words: ['facebook'],            hosts: ['facebook.com', 'fb.com', 'fb.me'] },
+    { icon: 'whatsapp',  words: ['whatsapp'],            hosts: ['wa.me', 'whatsapp.com'] },
+    { icon: 'youtube',   words: ['youtube'],             hosts: ['youtube.com', 'youtu.be'] },
+    { icon: 'dribbble',  words: ['dribbble'],            hosts: ['dribbble.com'] },
+    { icon: 'x',         words: ['twitter'],             hosts: ['twitter.com', 'x.com'] }
+  ];
+
+  function getHost(url) {
+    try { return new URL(url).hostname.toLowerCase().replace(/^www\./, ''); }
+    catch (e) { return ''; }
+  }
+
+  function hostMatches(host, domain) {
+    return host === domain || host.slice(-(domain.length + 1)) === '.' + domain;
+  }
+
+  function detectPlatform(label, url) {
+    var text = String(label || '').toLowerCase().trim();
+    var host = getHost(url);
+
+    // A label of just "X" (or "X / Twitter") means X
+    if (/^x(\s*[\/(|-].*)?$/.test(text)) { return 'x'; }
+
+    for (var i = 0; i < SOCIAL_RULES.length; i++) {
+      var rule = SOCIAL_RULES[i];
+      var byWord = rule.words.some(function (w) { return text.indexOf(w) !== -1; });
+      var byHost = host && rule.hosts.some(function (d) { return hostMatches(host, d); });
+      if (byWord || byHost) { return rule.icon; }
+    }
+    return 'globe';
+  }
+
+  function createSocialIcon(name) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'social-icon');
+    svg.setAttribute('width', '20');
+    svg.setAttribute('height', '20');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+
+    (SOCIAL_ICONS[name] || SOCIAL_ICONS.globe).forEach(function (d) {
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', d);
+      svg.appendChild(path);
+    });
+    return svg;
+  }
+
   function renderSocialLinks(settings) {
     var box = document.getElementById('contact-links');
     // No "socialLinks" in projects.json yet: keep the link written in index.html
@@ -230,7 +304,12 @@
 
       var link = document.createElement('a');
       link.href = href;
-      link.textContent = label;
+      link.setAttribute('data-platform', detectPlatform(label, href));
+      link.appendChild(createSocialIcon(link.getAttribute('data-platform')));
+      var text = document.createElement('span');
+      text.className = 'social-label';
+      text.textContent = label;
+      link.appendChild(text);
       if (/^https?:/i.test(href)) {
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
