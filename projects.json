@@ -217,7 +217,7 @@
     },
     {
       "name": "Logo Design",
-      "enabled": true
+      "enabled": false
     }
   ]
 }
