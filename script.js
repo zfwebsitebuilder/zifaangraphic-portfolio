@@ -37,6 +37,13 @@
   var modalYear = document.getElementById('modal-year');
   var modalDesc = document.getElementById('modal-desc');
   var modalGallery = document.getElementById('modal-gallery');
+  var modalStory = document.getElementById('modal-story');
+  var modalChallenge = document.getElementById('modal-challenge');
+  var modalApproach = document.getElementById('modal-approach');
+  var modalDeliverables = document.getElementById('modal-deliverables');
+  var blockChallenge = document.getElementById('block-challenge');
+  var blockApproach = document.getElementById('block-approach');
+  var blockDeliverables = document.getElementById('block-deliverables');
   var backTop = document.getElementById('modal-back');
   var backBottom = document.getElementById('modal-back-bottom');
 
@@ -304,6 +311,9 @@
     modalRole.textContent = project.role || '';
     modalYear.textContent = project.year || '';
     modalDesc.textContent = project.description || '';
+    modalDesc.hidden = !project.description;
+
+    fillStory(project);
 
     modalGallery.innerHTML = '';
     (project.images || []).forEach(function (src, i) {
@@ -325,6 +335,38 @@
         backTop.focus();
       });
     });
+  }
+
+  /* ---------- Challenge, Approach, Deliverables ---------- */
+  function toList(value) {
+    if (Array.isArray(value)) { return value; }
+    if (typeof value === 'string') { return value.split(/\n|,/); }
+    return [];
+  }
+
+  function fillStory(project) {
+    var challenge = (project.challenge || '').trim();
+    var approach = (project.approach || '').trim();
+    var deliverables = toList(project.deliverables)
+      .map(function (item) { return String(item).trim(); })
+      .filter(Boolean);
+
+    modalChallenge.textContent = challenge;
+    blockChallenge.hidden = !challenge;
+
+    modalApproach.textContent = approach;
+    blockApproach.hidden = !approach;
+
+    modalDeliverables.innerHTML = '';
+    deliverables.forEach(function (item) {
+      var li = document.createElement('li');
+      li.textContent = item;
+      modalDeliverables.appendChild(li);
+    });
+    blockDeliverables.hidden = deliverables.length === 0;
+
+    // Hide the whole story area when a project has none of these
+    modalStory.hidden = !challenge && !approach && deliverables.length === 0;
   }
 
   function closeModal() {
