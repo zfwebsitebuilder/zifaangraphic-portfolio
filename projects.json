@@ -218,5 +218,17 @@
       "thumbnail": "",
       "images": []
     }
+  ],
+  "socialLinks": [
+    {
+      "label": "Behance",
+      "url": "https://www.behance.net/zifaan-graphic",
+      "enabled": true
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/zifaan-graphic-aung-naing",
+      "enabled": true
+    }
   ]
 }
