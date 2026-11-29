@@ -6,6 +6,9 @@
   <title>Zifaan | Senior Graphic Designer &amp; Art Director</title>
   <meta name="description" content="Portfolio of Zifaan, Senior Graphic Designer and Art Director with 17+ years of experience in brand identity, packaging, key visuals and event experiences across Singapore, Malaysia and the region.">
 
+  <!-- Turns on animations only when JavaScript is running -->
+  <script>document.documentElement.classList.add('js');</script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&family=Urbanist:wght@600;700;800&display=swap" rel="stylesheet">
@@ -20,6 +23,7 @@
       <a href="#top" class="logo">ZIFAAN</a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#work">Work</a>
+        <a href="#tools">Tools</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -30,23 +34,39 @@
 
     <!-- Hero -->
     <section class="hero">
-      <div class="container">
-        <p class="eyebrow">Portfolio</p>
-        <h1 class="hero-title">Senior Graphic Designer &amp; Art Director</h1>
-        <p class="hero-text">
-          17+ years of experience crafting brand identities, packaging, key visuals,
-          and large-scale event experiences across Singapore, Malaysia, and the region.
-        </p>
+      <div class="container hero-inner">
+        <div class="hero-text-col">
+          <p class="eyebrow reveal">Portfolio</p>
+          <h1 class="hero-title reveal">Senior Graphic Designer &amp; Art Director</h1>
+          <p class="hero-text reveal">
+            17+ years of experience crafting brand identities, packaging, key visuals,
+            and large-scale event experiences across Singapore, Malaysia, and the region.
+          </p>
+          <div class="hero-actions reveal">
+            <a href="#work" class="btn btn-solid">View Work</a>
+            <a href="#contact" class="btn btn-outline">Get in Touch</a>
+          </div>
+        </div>
+
+        <div class="hero-photo-col reveal">
+          <figure class="hero-photo" id="hero-photo">
+            <img
+              src="images/profile.jpg"
+              alt="Portrait of Zifaan"
+              width="600" height="720"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x720/EAEAE6/111111?text=Zifaan+Photo';">
+          </figure>
+        </div>
       </div>
     </section>
 
     <!-- Work -->
     <section class="work" id="work">
       <div class="container">
-        <h2 class="section-title">Selected Work</h2>
+        <h2 class="section-title reveal">Selected Work</h2>
 
         <!-- Category filter -->
-        <div class="filter-group">
+        <div class="filter-group reveal">
           <p class="filter-label">Category</p>
           <div class="filter-bar" id="category-filters" role="group" aria-label="Filter by category">
             <button type="button" class="tab is-active" data-category="All" aria-pressed="true">All</button>
@@ -59,8 +79,8 @@
           </div>
         </div>
 
-        <!-- Client filter (pills are built from projects.json) -->
-        <div class="filter-group">
+        <!-- Client filter (controlled by projects.json) -->
+        <div class="filter-group reveal" id="client-filter-group" hidden>
           <p class="filter-label">Client</p>
           <div class="filter-bar" id="client-filters" role="group" aria-label="Filter by client">
             <button type="button" class="pill is-active" data-client="All Clients" aria-pressed="true">All Clients</button>
@@ -73,22 +93,126 @@
       </div>
     </section>
 
+    <!-- Tools & Expertise -->
+    <section class="tools" id="tools">
+      <div class="container">
+        <div class="tools-head">
+          <h2 class="section-title reveal">Tools &amp; Expertise</h2>
+          <p class="tools-intro reveal">The software I use every day to take ideas from first sketch to final artwork.</p>
+        </div>
+
+        <div class="tools-grid">
+
+          <div class="skill reveal">
+            <div class="skill-top">
+              <svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11"/><text x="24" y="30.5">Ps</text></svg>
+              <span class="skill-name">Adobe Photoshop</span>
+              <span class="skill-value" data-level="95">0%</span>
+            </div>
+            <div class="skill-bar"><span class="skill-fill" style="--level: 95%"></span></div>
+          </div>
+
+          <div class="skill reveal">
+            <div class="skill-top">
+              <svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11"/><text x="24" y="30.5">Ai</text></svg>
+              <span class="skill-name">Adobe Illustrator</span>
+              <span class="skill-value" data-level="95">0%</span>
+            </div>
+            <div class="skill-bar"><span class="skill-fill" style="--level: 95%"></span></div>
+          </div>
+
+          <div class="skill reveal">
+            <div class="skill-top">
+              <svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11"/><text x="24" y="30.5">Id</text></svg>
+              <span class="skill-name">Adobe InDesign</span>
+              <span class="skill-value" data-level="95">0%</span>
+            </div>
+            <div class="skill-bar"><span class="skill-fill" style="--level: 95%"></span></div>
+          </div>
+
+          <div class="skill reveal">
+            <div class="skill-top">
+              <svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11"/><text x="24" y="30.5">Pr</text></svg>
+              <span class="skill-name">Adobe Premiere Pro</span>
+              <span class="skill-value" data-level="60">0%</span>
+            </div>
+            <div class="skill-bar"><span class="skill-fill" style="--level: 60%"></span></div>
+          </div>
+
+          <div class="skill reveal">
+            <div class="skill-top">
+              <svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11"/><text x="24" y="30.5">Ae</text></svg>
+              <span class="skill-name">Adobe After Effects</span>
+              <span class="skill-value" data-level="60">0%</span>
+            </div>
+            <div class="skill-bar"><span class="skill-fill" style="--level: 60%"></span></div>
+          </div>
+
+          <div class="skill reveal">
+            <div class="skill-top">
+              <svg class="tool-icon is-outline" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5"/><text x="24" y="30.5">Ca</text></svg>
+              <span class="skill-name">Canva</span>
+              <span class="skill-value" data-level="95">0%</span>
+            </div>
+            <div class="skill-bar"><span class="skill-fill" style="--level: 95%"></span></div>
+          </div>
+
+          <div class="skill reveal">
+            <div class="skill-top">
+              <svg class="tool-icon is-outline" viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="11"/><text x="24" y="30.5">Af</text></svg>
+              <span class="skill-name">Affinity</span>
+              <span class="skill-value" data-level="95">0%</span>
+            </div>
+            <div class="skill-bar"><span class="skill-fill" style="--level: 95%"></span></div>
+          </div>
+
+          <div class="skill reveal">
+            <div class="skill-top">
+              <svg class="tool-icon is-outline" viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="11"/><text x="24" y="30.5">Fg</text></svg>
+              <span class="skill-name">Figma</span>
+              <span class="skill-value" data-level="75">0%</span>
+            </div>
+            <div class="skill-bar"><span class="skill-fill" style="--level: 75%"></span></div>
+          </div>
+
+          <div class="skill reveal">
+            <div class="skill-top">
+              <svg class="tool-icon is-outline" viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="6"/><text x="24" y="30.5">W</text></svg>
+              <span class="skill-name">Microsoft Word</span>
+              <span class="skill-value" data-level="70">0%</span>
+            </div>
+            <div class="skill-bar"><span class="skill-fill" style="--level: 70%"></span></div>
+          </div>
+
+          <div class="skill reveal">
+            <div class="skill-top">
+              <svg class="tool-icon is-outline" viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="6"/><text x="24" y="30.5">P</text></svg>
+              <span class="skill-name">Microsoft PowerPoint</span>
+              <span class="skill-value" data-level="70">0%</span>
+            </div>
+            <div class="skill-bar"><span class="skill-fill" style="--level: 70%"></span></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
     <!-- About -->
     <section class="about" id="about">
       <div class="container about-inner">
-        <h2 class="section-title">About</h2>
+        <h2 class="section-title reveal">About</h2>
         <div class="about-body">
-          <p class="about-lead">
+          <p class="about-lead reveal">
             I'm Zifaan, a senior graphic designer and art director who turns ideas into
             clear, memorable visuals.
           </p>
-          <p>
+          <p class="reveal">
             For over 17 years I've worked across brand identity, packaging, print, key visuals
             and large-scale event experiences. My work spans Singapore, Malaysia and the wider
             region, from small print jobs to big stage and venue branding.
           </p>
-          <h3 class="mini-title">Selected Clients</h3>
-          <ul class="client-list">
+          <h3 class="mini-title reveal">Selected Clients</h3>
+          <ul class="client-list reveal">
             <li>McDonald's</li>
             <li>Marina Bay Sands</li>
             <li>TikTok</li>
@@ -102,10 +226,10 @@
     <!-- Contact -->
     <section class="contact" id="contact">
       <div class="container">
-        <h2 class="section-title">Contact</h2>
-        <p class="contact-lead">Have a project in mind? Let's talk.</p>
-        <a class="contact-email" href="mailto:zifaan@zifaangraphic.com">zifaan@zifaangraphic.com</a>
-        <p class="contact-links">
+        <h2 class="section-title reveal">Contact</h2>
+        <p class="contact-lead reveal">Have a project in mind? Let's talk.</p>
+        <a class="contact-email reveal" href="mailto:zifaan@zifaangraphic.com">zifaan@zifaangraphic.com</a>
+        <p class="contact-links reveal">
           <a href="https://www.behance.net/your-behance-name" target="_blank" rel="noopener noreferrer">Behance</a>
         </p>
       </div>

@@ -1,7 +1,9 @@
 /* ==========================================================
    Zifaan Portfolio - script.js
-   Loads projects from projects.json, handles the two filters
-   (category + client) and the full view gallery.
+   - Loads projects and settings from projects.json
+   - Category + client filters (work together)
+   - Full view gallery
+   - Scroll reveal, skill bars, hero photo parallax
    ========================================================== */
 
 (function () {
@@ -17,11 +19,13 @@
   };
 
   var lastFocused = null;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Page elements
   var grid = document.getElementById('project-grid');
   var emptyMessage = document.getElementById('empty-message');
   var categoryBar = document.getElementById('category-filters');
+  var clientGroup = document.getElementById('client-filter-group');
   var clientBar = document.getElementById('client-filters');
 
   var modal = document.getElementById('project-modal');
@@ -39,7 +43,100 @@
   // Footer year
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* ---------- Load projects.json ---------- */
+  /* ==========================================================
+     Scroll reveal
+     ========================================================== */
+  var revealObserver = null;
+
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) { return; }
+        var el = entry.target;
+        el.classList.add('is-visible');
+        if (el.classList.contains('skill')) { countUp(el); }
+        revealObserver.unobserve(el);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  }
+
+  function observeReveal(el) {
+    if (revealObserver) {
+      revealObserver.observe(el);
+    } else {
+      el.classList.add('is-visible');
+      if (el.classList.contains('skill')) { countUp(el); }
+    }
+  }
+
+  // Small stagger for skill cards
+  document.querySelectorAll('.tools-grid .skill').forEach(function (el, i) {
+    el.style.setProperty('--delay', ((i % 2) * 90) + 'ms');
+  });
+
+  document.querySelectorAll('.reveal').forEach(observeReveal);
+
+  /* ---------- Skill percentage counter ---------- */
+  function countUp(skill) {
+    var label = skill.querySelector('.skill-value');
+    if (!label) { return; }
+    var target = parseInt(label.getAttribute('data-level'), 10) || 0;
+
+    if (reduceMotion || !window.requestAnimationFrame) {
+      label.textContent = target + '%';
+      return;
+    }
+
+    var duration = 1400;
+    var start = null;
+    var delay = 150;
+
+    function step(time) {
+      if (start === null) { start = time + delay; }
+      var progress = Math.min(Math.max((time - start) / duration, 0), 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      label.textContent = Math.round(target * eased) + '%';
+      if (progress < 1) { requestAnimationFrame(step); }
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ==========================================================
+     Hero photo parallax
+     ========================================================== */
+  var heroPhoto = document.getElementById('hero-photo');
+  var heroImg = heroPhoto ? heroPhoto.querySelector('img') : null;
+  var ticking = false;
+
+  function updateParallax() {
+    ticking = false;
+    if (!heroImg) { return; }
+    var rect = heroPhoto.getBoundingClientRect();
+    var viewH = window.innerHeight;
+    if (rect.bottom < 0 || rect.top > viewH) { return; }
+
+    // Distance of the photo center from the screen center
+    var offset = (rect.top + rect.height / 2) - viewH / 2;
+    var move = Math.max(-36, Math.min(36, offset * -0.08));
+    heroImg.style.transform = 'translate3d(0,' + move.toFixed(1) + 'px,0) scale(1.12)';
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateParallax);
+    }
+  }
+
+  if (heroImg && !reduceMotion) {
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    updateParallax();
+  }
+
+  /* ==========================================================
+     Load projects.json
+     ========================================================== */
   function loadProjects() {
     fetch('projects.json')
       .then(function (response) {
@@ -47,8 +144,9 @@
         return response.json();
       })
       .then(function (data) {
+        var settings = Array.isArray(data) ? {} : data;
         state.projects = Array.isArray(data) ? data : (data.projects || []);
-        buildClientPills();
+        setupClientFilter(settings);
         renderGrid();
       })
       .catch(function (error) {
@@ -63,19 +161,30 @@
     emptyMessage.hidden = false;
   }
 
-  /* ---------- Client pills (built from the JSON) ---------- */
-  function buildClientPills() {
-    var seen = {};
+  /* ---------- Client filter (settings from projects.json) ---------- */
+  function setupClientFilter(settings) {
+    // "showClientFilter": false hides the whole row
+    if (settings.showClientFilter === false) {
+      clientGroup.hidden = true;
+      return;
+    }
+
     var clients = [];
 
-    state.projects.forEach(function (project) {
-      if (project.client && !seen[project.client]) {
-        seen[project.client] = true;
-        clients.push(project.client);
-      }
-    });
-
-    clients.sort(function (a, b) { return a.localeCompare(b); });
+    if (Array.isArray(settings.filterClients) && settings.filterClients.length > 0) {
+      // Only the clients listed in "filterClients", in that order
+      clients = settings.filterClients.slice();
+    } else {
+      // No list given: use every client found in the projects
+      var seen = {};
+      state.projects.forEach(function (project) {
+        if (project.client && !seen[project.client]) {
+          seen[project.client] = true;
+          clients.push(project.client);
+        }
+      });
+      clients.sort(function (a, b) { return a.localeCompare(b); });
+    }
 
     clients.forEach(function (name) {
       var button = document.createElement('button');
@@ -86,6 +195,8 @@
       button.textContent = name;
       clientBar.appendChild(button);
     });
+
+    clientGroup.hidden = false;
   }
 
   /* ---------- Filtering (both filters work together) ---------- */
@@ -133,15 +244,17 @@
     }
 
     visible.forEach(function (project, index) {
-      grid.appendChild(createCard(project, index));
+      var card = createCard(project, index);
+      grid.appendChild(card);
+      observeReveal(card);
     });
   }
 
   function createCard(project, index) {
     var card = document.createElement('button');
     card.type = 'button';
-    card.className = 'card';
-    card.style.animationDelay = (index * 60) + 'ms';
+    card.className = 'card reveal';
+    card.style.setProperty('--delay', ((index % 3) * 90) + 'ms');
     card.setAttribute('aria-label', 'Open project: ' + project.title);
 
     var thumb = document.createElement('div');
@@ -179,7 +292,9 @@
     return card;
   }
 
-  /* ---------- Full view gallery ---------- */
+  /* ==========================================================
+     Full view gallery
+     ========================================================== */
   function openModal(project) {
     lastFocused = document.activeElement;
 
@@ -205,8 +320,10 @@
 
     // Let the browser draw first so the fade works
     requestAnimationFrame(function () {
-      modal.classList.add('is-open');
-      backTop.focus();
+      requestAnimationFrame(function () {
+        modal.classList.add('is-open');
+        backTop.focus();
+      });
     });
   }
 
@@ -221,7 +338,7 @@
       if (lastFocused && typeof lastFocused.focus === 'function') {
         lastFocused.focus();
       }
-    }, 250);
+    }, 300);
   }
 
   backTop.addEventListener('click', closeModal);
