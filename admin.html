@@ -471,6 +471,12 @@
     .s-actions { display: flex; gap: 6px; }
     .s-item.is-error input.s-url { border-color: var(--danger); }
 
+    /* ---------- Categories ---------- */
+    .c-item { grid-template-columns: auto 1fr auto auto; }
+    .c-count { font-size: 13px; color: var(--muted); white-space: nowrap; padding: 0 4px; }
+    .c-add { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .c-item.is-error input.c-name { border-color: var(--danger); }
+
     /* ---------- Toasts ---------- */
     .toasts {
       position: fixed;
@@ -539,6 +545,9 @@
       .s-item .s-label, .s-item .s-url { grid-column: 1 / -1; }
       .s-item .switch { grid-row: 1; }
       .s-item .s-actions { grid-row: 1; justify-content: flex-end; }
+      .c-item { grid-template-columns: 1fr auto; }
+      .c-item .c-name { grid-column: 1 / -1; }
+      .c-item .c-count { grid-row: 3; }
     }
   </style>
 </head>
@@ -577,6 +586,7 @@
       </div>
       <nav class="tabs" role="tablist">
         <button type="button" class="tab is-active" data-tab="projects" role="tab">Projects</button>
+        <button type="button" class="tab" data-tab="categories" role="tab">Categories</button>
         <button type="button" class="tab" data-tab="filter" role="tab">Client Filter</button>
         <button type="button" class="tab" data-tab="text" role="tab">Site Text</button>
         <button type="button" class="tab" data-tab="social" role="tab">Social Links</button>
@@ -595,6 +605,35 @@
           <button type="button" class="btn btn-primary" id="add-project-btn">+ Add Project</button>
         </div>
         <ul class="p-list" id="project-list"></ul>
+      </section>
+
+      <!-- Categories -->
+      <section id="tab-categories" class="tab-panel" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>Categories</h2>
+            <p>These are the filter tabs above your work. "All" is always shown first.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Add a category</h3>
+          <p class="sub">Type your own, or click a suggestion below.</p>
+          <div class="c-add">
+            <input type="text" id="c-new" placeholder="e.g. Signage &amp; Wayfinding">
+            <button type="button" class="btn btn-primary" id="c-add-btn">Add Category</button>
+          </div>
+          <div id="c-suggest-wrap">
+            <p class="hint" style="margin-top:16px;">Suggested for graphic design (click to add):</p>
+            <div class="suggest" id="c-suggest"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Your categories</h3>
+          <p class="sub">Switch OFF to hide a tab from your website without deleting it. Renaming a category also updates every project that uses it.</p>
+          <ul class="s-list" id="category-list"></ul>
+        </div>
       </section>
 
       <!-- Client filter -->
@@ -835,7 +874,18 @@
     maxImageSide: 2400
   };
 
-  var CATEGORIES = ['Branding', 'Print', 'Events', 'Packaging', 'Key Visuals', 'Digital'];
+  // Starting categories (used only if projects.json has no category list yet)
+  var DEFAULT_CATEGORIES = ['Branding', 'Print', 'Events', 'Packaging', 'Key Visuals', 'Digital'];
+
+  // Suggestions shown in the Categories tab
+  var SUGGESTED_CATEGORIES = [
+    'Branding', 'Logo Design', 'Brand Guidelines', 'Print', 'Packaging', 'Key Visuals',
+    'Advertising', 'Campaign', 'Events', 'Exhibition & Booth', 'Stage & Backdrop',
+    'Signage & Wayfinding', 'Environmental Graphics', 'Editorial', 'Publication',
+    'Annual Report', 'Brochure & Catalogue', 'Poster', 'Typography', 'Illustration',
+    'Infographics', 'Social Media', 'Digital', 'Web Design', 'UI/UX', 'Motion Graphics',
+    'Video', 'Presentation', 'Menu Design', 'Merchandise', 'Photo Retouching', 'Art Direction'
+  ];
 
   var API = 'https://api.github.com';
   var REPO = '/repos/' + CONFIG.owner + '/' + CONFIG.repo;
@@ -1092,6 +1142,7 @@
         renderFilter();
         loadSiteText();
         renderSocial();
+        renderCategories();
         updateStatus();
       });
   }
@@ -1186,6 +1237,7 @@
     markDirty('projects');
     renderProjects();
     renderFilter();
+    renderCategories();
     toast('Project deleted. Click Publish to update your website.', '', 4000);
   }
 
@@ -1195,13 +1247,17 @@
   function fillCategoryOptions(current) {
     var select = $('#f-category');
     select.innerHTML = '';
-    var options = CATEGORIES.slice();
-    S.data.projects.forEach(function (p) {
-      if (p.category && options.indexOf(p.category) === -1) { options.push(p.category); }
+    var cats = getCategories();
+    cats.forEach(function (c) {
+      select.appendChild(el('option', { value: c.name }, c.name + (c.enabled === false ? '  (tab OFF)' : '')));
     });
-    if (current && options.indexOf(current) === -1) { options.push(current); }
-    options.forEach(function (c) { select.appendChild(el('option', { value: c }, c)); });
-    select.value = current || CATEGORIES[0];
+    var names = cats.map(function (c) { return c.name; });
+    if (current && names.indexOf(current) === -1) {
+      select.appendChild(el('option', { value: current }, current + '  (not in your list)'));
+    }
+    if (!select.options.length) { select.appendChild(el('option', { value: '' }, 'Add a category first')); }
+    var firstOn = cats.filter(function (c) { return c.enabled !== false; })[0];
+    select.value = current || (firstOn ? firstOn.name : (names[0] || ''));
   }
 
   function fillClientOptions() {
@@ -1368,6 +1424,7 @@
     markDirty('projects');
     renderProjects();
     renderFilter();
+    renderCategories();
     closeEditor(true);
     toast(isNew ? 'Project added at the top. Click Publish to put it live.' : 'Project saved. Click Publish to put it live.', 'success', 4000);
   }
@@ -1696,6 +1753,151 @@
 
     return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML + '\n';
   }
+
+  /* =====================================================
+     CATEGORIES (saved in projects.json as "categories")
+     ===================================================== */
+  function getCategories() {
+    if (!Array.isArray(S.data.categories)) {
+      // First time: start from the default tabs plus any category your projects use
+      var list = DEFAULT_CATEGORIES.map(function (n) { return { name: n, enabled: true }; });
+      S.data.projects.forEach(function (p) {
+        var name = (p.category || '').trim();
+        if (name && !list.some(function (c) { return c.name.toLowerCase() === name.toLowerCase(); })) {
+          list.push({ name: name, enabled: true });
+        }
+      });
+      S.data.categories = list;
+    }
+    return S.data.categories;
+  }
+
+  function categoryExists(name, skipIndex) {
+    return getCategories().some(function (c, i) {
+      return i !== skipIndex && c.name.toLowerCase() === name.toLowerCase();
+    });
+  }
+
+  function countProjects(name) {
+    return S.data.projects.filter(function (p) { return p.category === name; }).length;
+  }
+
+  function renderCategories() {
+    var cats = getCategories();
+    var list = $('#category-list');
+    list.innerHTML = '';
+
+    if (!cats.length) {
+      list.appendChild(el('li', { class: 'empty' }, 'No categories yet. Add one above.'));
+    }
+
+    cats.forEach(function (cat, i) {
+      var on = cat.enabled !== false;
+      var row = el('li', { class: 's-item c-item' + (on ? '' : ' is-off') });
+
+      var toggle = el('input', { type: 'checkbox', checked: on, 'aria-label': 'Show ' + cat.name + ' tab on website' });
+      var stateText = el('span', { class: 'switch-text' }, on ? 'ON' : 'OFF');
+      toggle.addEventListener('change', function () {
+        cat.enabled = toggle.checked;
+        row.classList.toggle('is-off', !toggle.checked);
+        stateText.textContent = toggle.checked ? 'ON' : 'OFF';
+        markDirty('projects');
+      });
+      var sw = el('label', { class: 'switch' }, toggle, el('span', { class: 'switch-track' }), stateText);
+
+      var nameInput = el('input', { type: 'text', class: 'c-name', 'aria-label': 'Category name' });
+      nameInput.value = cat.name;
+      nameInput.addEventListener('input', function () { row.classList.remove('is-error'); });
+      nameInput.addEventListener('change', function () { renameCategory(i, nameInput, row); });
+      nameInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); nameInput.blur(); } });
+
+      var count = countProjects(cat.name);
+      var countText = el('span', { class: 'c-count' }, count + (count === 1 ? ' project' : ' projects'));
+
+      var actions = el('div', { class: 's-actions' },
+        el('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Move up', title: 'Move up', disabled: i === 0, onclick: function () { moveCategory(i, -1); } }, '↑'),
+        el('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Move down', title: 'Move down', disabled: i === cats.length - 1, onclick: function () { moveCategory(i, 1); } }, '↓'),
+        el('button', { type: 'button', class: 'icon-btn btn-danger', 'aria-label': 'Delete category', title: 'Delete', onclick: function () { deleteCategory(i); } }, '✕')
+      );
+
+      row.appendChild(sw);
+      row.appendChild(nameInput);
+      row.appendChild(countText);
+      row.appendChild(actions);
+      list.appendChild(row);
+    });
+
+    // Suggestions not added yet
+    var box = $('#c-suggest');
+    box.innerHTML = '';
+    var left = SUGGESTED_CATEGORIES.filter(function (n) { return !categoryExists(n); });
+    left.forEach(function (n) {
+      box.appendChild(el('button', { type: 'button', class: 'suggest-btn', onclick: function () { addCategory(n); } }, '+ ' + n));
+    });
+    $('#c-suggest-wrap').hidden = left.length === 0;
+  }
+
+  function addCategory(name) {
+    name = clean(name);
+    if (!name) { toast('Please type a category name.', 'error', 3500); $('#c-new').focus(); return; }
+    if (name.toLowerCase() === 'all') { toast('"All" is added automatically. Please choose another name.', 'error', 4000); return; }
+    if (categoryExists(name)) { toast('"' + name + '" is already in your list.', '', 3000); return; }
+    getCategories().push({ name: name, enabled: true });
+    $('#c-new').value = '';
+    markDirty('projects');
+    renderCategories();
+    toast('"' + name + '" added. Click Publish to show it on your website.', 'success', 3500);
+  }
+
+  function renameCategory(i, input, row) {
+    var cat = getCategories()[i];
+    var oldName = cat.name;
+    var newName = clean(input.value);
+
+    if (newName === oldName) { input.value = oldName; return; }
+    if (!newName || newName.toLowerCase() === 'all' || categoryExists(newName, i)) {
+      row.classList.add('is-error');
+      toast(!newName ? 'A category needs a name.' : '"' + newName + '" cannot be used. It is empty, "All", or already in your list.', 'error', 4500);
+      input.value = oldName;
+      return;
+    }
+
+    cat.name = newName;
+    var moved = 0;
+    S.data.projects.forEach(function (p) {
+      if (p.category === oldName) { p.category = newName; moved++; }
+    });
+    markDirty('projects');
+    renderCategories();
+    renderProjects();
+    toast('Renamed to "' + newName + '"' + (moved ? ' and updated ' + moved + (moved === 1 ? ' project.' : ' projects.') : '.'), 'success', 4000);
+  }
+
+  function moveCategory(i, dir) {
+    var cats = getCategories();
+    var j = i + dir;
+    if (j < 0 || j >= cats.length) { return; }
+    var tmp = cats[i]; cats[i] = cats[j]; cats[j] = tmp;
+    markDirty('projects');
+    renderCategories();
+  }
+
+  function deleteCategory(i) {
+    var cat = getCategories()[i];
+    var used = countProjects(cat.name);
+    var msg = 'Delete the "' + cat.name + '" category?';
+    if (used) {
+      msg += '\n\n' + used + (used === 1 ? ' project uses' : ' projects use') + ' it. They will still show under "All", but please give them a new category.';
+    }
+    msg += '\n\nTip: switch it OFF instead if you only want to hide the tab.';
+    if (!confirm(msg)) { return; }
+    getCategories().splice(i, 1);
+    markDirty('projects');
+    renderCategories();
+  }
+
+  $('#c-add-btn').addEventListener('click', function () { addCategory($('#c-new').value); });
+  $('#c-new').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addCategory(e.target.value); } });
 
   /* =====================================================
      SOCIAL LINKS (saved in projects.json as "socialLinks")

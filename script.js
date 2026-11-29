@@ -153,6 +153,7 @@
       .then(function (data) {
         var settings = Array.isArray(data) ? {} : data;
         state.projects = Array.isArray(data) ? data : (data.projects || []);
+        setupCategoryTabs(settings);
         setupClientFilter(settings);
         renderSocialLinks(settings);
         renderGrid();
@@ -167,6 +168,32 @@
     grid.innerHTML = '';
     emptyMessage.textContent = text;
     emptyMessage.hidden = false;
+  }
+
+  /* ---------- Category tabs (settings from projects.json) ---------- */
+  function setupCategoryTabs(settings) {
+    // No "categories" list in projects.json yet: keep the tabs written in index.html
+    if (!Array.isArray(settings.categories)) { return; }
+
+    categoryBar.innerHTML = '';
+    var names = [ALL_CATEGORIES];
+    settings.categories.forEach(function (cat) {
+      var name = typeof cat === 'string' ? cat : (cat && cat.enabled !== false ? cat.name : '');
+      name = String(name || '').trim();
+      if (name && names.indexOf(name) === -1) { names.push(name); }
+    });
+
+    names.forEach(function (name) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'tab' + (name === ALL_CATEGORIES ? ' is-active' : '');
+      button.setAttribute('data-category', name);
+      button.setAttribute('aria-pressed', name === ALL_CATEGORIES ? 'true' : 'false');
+      button.textContent = name;
+      categoryBar.appendChild(button);
+    });
+
+    state.category = ALL_CATEGORIES;
   }
 
   /* ---------- Client filter (settings from projects.json) ---------- */
