@@ -145,6 +145,28 @@
         "images/cignature-group-04-mx25hcz6t5a.jpg",
         "images/cignature-group-05-mx25he8mr8q.jpg"
       ]
+    },
+    {
+      "id": "legrand-vietnam-retail-product-catalogue",
+      "title": "Legrand Vietnam - Retail Product Catalogue",
+      "client": "Legrand",
+      "category": "Print",
+      "role": "Senior Graphic Designer",
+      "year": "2026",
+      "description": "Multi-page technical and retail product catalogue engineered with a structured grid system for fast product navigation.",
+      "challenge": "Organize hundreds of technical electrical products, specifications, and codes into a clear, easy-to-navigate retail catalogue for contractors, designers, and everyday buyers.",
+      "approach": "Created a strict grid-based editorial layout with color-coded product sections, clean specification tables, and consistent product photography. Managed pre-press checks to ensure accurate color reproduction and print finishing.",
+      "deliverables": [
+        "Multi-Page Retail Product Catalogue",
+        "Grid & Icon System",
+        "Print-Ready Production Files"
+      ],
+      "thumbnail": "images/legrand-vietnam-retail-product-catalogue-mx25r5x7dp4.jpg",
+      "images": [
+        "images/legrand-vietnam-retail-product-catalogue-mx25rcaap9j.jpg",
+        "images/legrand-vietnam-retail-product-catalogue-mx25rdhvad4.jpg",
+        "images/legrand-vietnam-retail-product-catalogue-mx25rejbppy.jpg"
+      ]
     }
   ]
 }
