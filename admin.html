@@ -451,6 +451,26 @@
 
     .optimize { margin-top: 10px; font-size: 13.5px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
 
+    /* ---------- Social links ---------- */
+    .s-add { display: grid; grid-template-columns: 1fr 1.6fr auto; gap: 8px; }
+    .s-list { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .s-item {
+      display: grid;
+      grid-template-columns: auto 1fr 1.6fr auto;
+      gap: 10px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      transition: border-color 0.2s, opacity 0.2s;
+    }
+    .s-item:hover { border-color: #cfcfca; }
+    .s-item.is-off input[type="text"] { color: var(--muted); background: var(--soft); }
+    .s-item input[type="text"] { padding: 9px 11px; }
+    .s-actions { display: flex; gap: 6px; }
+    .s-item.is-error input.s-url { border-color: var(--danger); }
+
     /* ---------- Toasts ---------- */
     .toasts {
       position: fixed;
@@ -514,6 +534,11 @@
       .g-item { flex-wrap: wrap; }
       .g-actions { width: 100%; }
       .hide-sm { display: none; }
+      .s-add { grid-template-columns: 1fr; }
+      .s-item { grid-template-columns: 1fr auto; }
+      .s-item .s-label, .s-item .s-url { grid-column: 1 / -1; }
+      .s-item .switch { grid-row: 1; }
+      .s-item .s-actions { grid-row: 1; justify-content: flex-end; }
     }
   </style>
 </head>
@@ -554,6 +579,7 @@
         <button type="button" class="tab is-active" data-tab="projects" role="tab">Projects</button>
         <button type="button" class="tab" data-tab="filter" role="tab">Client Filter</button>
         <button type="button" class="tab" data-tab="text" role="tab">Site Text</button>
+        <button type="button" class="tab" data-tab="social" role="tab">Social Links</button>
       </nav>
     </header>
 
@@ -644,6 +670,45 @@
             <span class="field-label">Selected Clients <small>(one client per line)</small></span>
             <textarea id="t-clients" rows="6" data-text-field></textarea>
           </label>
+        </div>
+      </section>
+
+      <!-- Social links -->
+      <section id="tab-social" class="tab-panel" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>Social Links</h2>
+            <p>Shown under your email in the Contact section. Turn a link OFF to hide it without deleting it.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Add a link</h3>
+          <p class="sub">Example: Instagram and https://instagram.com/yourname, or WhatsApp and https://wa.me/60123456789</p>
+          <div class="s-add">
+            <input type="text" id="s-new-label" placeholder="Platform, e.g. Instagram" list="platform-options">
+            <input type="text" id="s-new-url" placeholder="https://..." spellcheck="false">
+            <button type="button" class="btn btn-primary" id="s-add-btn">Add Link</button>
+          </div>
+          <datalist id="platform-options">
+            <option value="Behance"></option>
+            <option value="Instagram"></option>
+            <option value="LinkedIn"></option>
+            <option value="Facebook"></option>
+            <option value="WhatsApp"></option>
+            <option value="Dribbble"></option>
+            <option value="YouTube"></option>
+            <option value="Vimeo"></option>
+            <option value="TikTok"></option>
+            <option value="X"></option>
+          </datalist>
+        </div>
+
+        <div class="card">
+          <h3>Your links</h3>
+          <p class="sub">Edit a name or link right in the box. Use ↑ ↓ to change the order on your website.</p>
+          <div class="notice" id="s-legacy-note" hidden>You have no links saved yet, so your website still shows the Behance link written in index.html. Once you add a link and publish, this list takes over.</div>
+          <ul class="s-list" id="social-list"></ul>
         </div>
       </section>
 
@@ -1026,6 +1091,7 @@
         renderProjects();
         renderFilter();
         loadSiteText();
+        renderSocial();
         updateStatus();
       });
   }
@@ -1632,6 +1698,136 @@
   }
 
   /* =====================================================
+     SOCIAL LINKS (saved in projects.json as "socialLinks")
+     ===================================================== */
+  function getSocial() {
+    if (!Array.isArray(S.data.socialLinks)) { S.data.socialLinks = []; }
+    return S.data.socialLinks;
+  }
+
+  // Adds https:// when missing and blocks unsafe link types
+  function normalizeUrl(url) {
+    url = (url || '').trim();
+    if (!url) { return ''; }
+    if (/^(https?:|mailto:|tel:)/i.test(url)) { return url; }
+    if (/^[a-z][a-z0-9+.-]*:/i.test(url)) { return null; }
+    return 'https://' + url.replace(/^\/+/, '');
+  }
+
+  function renderSocial() {
+    var list = $('#social-list');
+    var hasList = Array.isArray(S.data.socialLinks);
+    var links = hasList ? S.data.socialLinks : [];
+    list.innerHTML = '';
+    $('#s-legacy-note').hidden = hasList && links.length > 0;
+
+    if (!links.length) {
+      list.appendChild(el('li', { class: 'empty' }, 'No social links yet. Add your first one above.'));
+      return;
+    }
+
+    links.forEach(function (item, i) {
+      var on = item.enabled !== false;
+      var row = el('li', { class: 's-item' + (on ? '' : ' is-off') });
+
+      var toggle = el('input', { type: 'checkbox', checked: on, 'aria-label': 'Show ' + (item.label || 'link') + ' on website' });
+      toggle.addEventListener('change', function () {
+        item.enabled = toggle.checked;
+        row.classList.toggle('is-off', !toggle.checked);
+        stateText.textContent = toggle.checked ? 'ON' : 'OFF';
+        markDirty('projects');
+      });
+      var stateText = el('span', { class: 'switch-text' }, on ? 'ON' : 'OFF');
+      var sw = el('label', { class: 'switch' }, toggle, el('span', { class: 'switch-track' }), stateText);
+
+      var label = el('input', { type: 'text', class: 's-label', 'aria-label': 'Platform name', list: 'platform-options', placeholder: 'Platform' });
+      label.value = item.label || '';
+      label.addEventListener('input', function () { item.label = label.value; markDirty('projects'); });
+      label.addEventListener('change', function () { item.label = label.value.trim(); label.value = item.label; });
+
+      var url = el('input', { type: 'text', class: 's-url', 'aria-label': 'Link', placeholder: 'https://...', spellcheck: 'false' });
+      url.value = item.url || '';
+      url.addEventListener('input', function () { item.url = url.value; row.classList.remove('is-error'); markDirty('projects'); });
+      url.addEventListener('change', function () {
+        var fixed = normalizeUrl(url.value);
+        if (fixed === null) {
+          row.classList.add('is-error');
+          toast('That link type is not allowed. Use a link starting with https://', 'error', 5000);
+          return;
+        }
+        item.url = fixed;
+        url.value = fixed;
+      });
+
+      var actions = el('div', { class: 's-actions' },
+        el('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Move up', title: 'Move up', disabled: i === 0, onclick: function () { moveSocial(i, -1); } }, '↑'),
+        el('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Move down', title: 'Move down', disabled: i === links.length - 1, onclick: function () { moveSocial(i, 1); } }, '↓'),
+        el('button', { type: 'button', class: 'icon-btn btn-danger', 'aria-label': 'Delete link', title: 'Delete', onclick: function () { deleteSocial(i); } }, '✕')
+      );
+
+      row.appendChild(sw);
+      row.appendChild(label);
+      row.appendChild(url);
+      row.appendChild(actions);
+      list.appendChild(row);
+    });
+  }
+
+  function addSocial() {
+    var label = $('#s-new-label').value.trim();
+    var url = normalizeUrl($('#s-new-url').value);
+    if (!label) { toast('Please type the platform name, e.g. Instagram.', 'error', 4000); $('#s-new-label').focus(); return; }
+    if (!url) {
+      toast(url === null ? 'That link type is not allowed. Use a link starting with https://' : 'Please paste the link.', 'error', 4000);
+      $('#s-new-url').focus();
+      return;
+    }
+    getSocial().push({ label: label, url: url, enabled: true });
+    $('#s-new-label').value = '';
+    $('#s-new-url').value = '';
+    markDirty('projects');
+    renderSocial();
+    toast(label + ' added. Click Publish to show it on your website.', 'success', 3500);
+  }
+
+  function moveSocial(i, dir) {
+    var links = getSocial();
+    var j = i + dir;
+    if (j < 0 || j >= links.length) { return; }
+    var tmp = links[i]; links[i] = links[j]; links[j] = tmp;
+    markDirty('projects');
+    renderSocial();
+  }
+
+  function deleteSocial(i) {
+    var item = getSocial()[i];
+    if (!confirm('Delete the "' + (item.label || 'this') + '" link?\n\nTip: switch it OFF instead if you only want to hide it for now.')) { return; }
+    getSocial().splice(i, 1);
+    markDirty('projects');
+    renderSocial();
+  }
+
+  function checkSocial() {
+    if (!Array.isArray(S.data.socialLinks)) { return true; }
+    for (var i = 0; i < S.data.socialLinks.length; i++) {
+      var item = S.data.socialLinks[i];
+      item.label = (item.label || '').trim();
+      var fixed = normalizeUrl(item.url);
+      if (item.enabled !== false && (!item.label || !fixed)) {
+        toast('Social link ' + (i + 1) + ' needs a name and a valid link (or switch it OFF) before publishing.', 'error', 6000);
+        return false;
+      }
+      if (fixed) { item.url = fixed; }
+    }
+    return true;
+  }
+
+  $('#s-add-btn').addEventListener('click', addSocial);
+  ['#s-new-label', '#s-new-url'].forEach(function (sel) {
+    $(sel).addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addSocial(); } });
+  });
+
+  /* =====================================================
      PUBLISH (one commit for everything)
      ===================================================== */
   function collectUsedImages() {
@@ -1659,6 +1855,10 @@
 
     if (S.dirty.index && S.textOk) {
       if (!clean($('#t-hero-title').value)) { toast('The Hero Title cannot be empty.', 'error', 4000); return; }
+    }
+    if (S.dirty.projects && !checkSocial()) {
+      $all('.tab').forEach(function (t) { if (t.getAttribute('data-tab') === 'social') { t.click(); } });
+      return;
     }
 
     S.publishing = true;

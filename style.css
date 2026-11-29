@@ -574,41 +574,56 @@ h1, h2, h3, h4 {
   font-weight: 700;
   font-size: clamp(1.35rem, 3.2vw, 2.3rem);
   letter-spacing: -0.02em;
-  text-decoration: none;
   line-height: 1.3;
   padding-bottom: 4px;
+  text-decoration: none;
   word-break: break-word;
-  transition: color 0.3s var(--ease), transform 0.3s var(--ease);
+  transition: color 0.3s ease;
 }
 
-.contact-email::after {
+/* Sliding underline (shared by the email and social links) */
+.contact-email::after,
+.contact-links a::after {
   content: '';
   position: absolute;
   left: 0;
   bottom: 0;
   width: 100%;
   height: 2px;
-  background: var(--text);
+  background: currentColor;
   transform: scaleX(0);
-  transform-origin: right;
+  transform-origin: left;
   transition: transform 0.4s var(--ease);
 }
 
-.contact-email:hover {
-  color: var(--muted);
+.contact-email:hover,
+.contact-links a:hover { color: var(--muted); }
+
+.contact-email:hover::after,
+.contact-links a:hover::after { transform: scaleX(1); }
+
+/* Social links (built from projects.json) */
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.contact-email:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-.contact-links { margin: 28px 0 0; }
+.contact-links[hidden] { display: none; }
 
 .contact-links a {
+  position: relative;
+  display: inline-block;
   font-family: var(--font-title);
   font-weight: 700;
   font-size: 1.1rem;
+  line-height: 1.3;
+  padding-bottom: 4px;
+  text-decoration: none;
+  transition: color 0.3s ease;
 }
 
 /* ---------- Footer ---------- */
@@ -869,6 +884,8 @@ h1, h2, h3, h4 {
   .modal-story { margin-bottom: 40px; }
   .deliverables li { font-size: 0.92rem; padding: 7px 14px; }
   .tab { padding: 9px 18px; font-size: 0.95rem; }
+  .contact-links { gap: 14px 22px; }
+  .contact-links a { font-size: 1.02rem; }
   .skill-name, .skill-value { font-size: 1.02rem; }
 }
 

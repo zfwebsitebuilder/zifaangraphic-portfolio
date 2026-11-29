@@ -154,6 +154,7 @@
         var settings = Array.isArray(data) ? {} : data;
         state.projects = Array.isArray(data) ? data : (data.projects || []);
         setupClientFilter(settings);
+        renderSocialLinks(settings);
         renderGrid();
       })
       .catch(function (error) {
@@ -204,6 +205,40 @@
     });
 
     clientGroup.hidden = false;
+  }
+
+  /* ---------- Social links (settings from projects.json) ---------- */
+  function safeLink(url) {
+    url = String(url || '').trim();
+    if (!url) { return ''; }
+    if (/^(https?:|mailto:|tel:)/i.test(url)) { return url; }
+    if (/^[a-z][a-z0-9+.-]*:/i.test(url)) { return ''; } // block unsafe link types
+    return 'https://' + url.replace(/^\/+/, '');
+  }
+
+  function renderSocialLinks(settings) {
+    var box = document.getElementById('contact-links');
+    // No "socialLinks" in projects.json yet: keep the link written in index.html
+    if (!box || !Array.isArray(settings.socialLinks)) { return; }
+
+    box.innerHTML = '';
+    settings.socialLinks.forEach(function (item) {
+      if (!item || item.enabled === false) { return; }
+      var href = safeLink(item.url);
+      var label = String(item.label || '').trim();
+      if (!href || !label) { return; }
+
+      var link = document.createElement('a');
+      link.href = href;
+      link.textContent = label;
+      if (/^https?:/i.test(href)) {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+      box.appendChild(link);
+    });
+
+    box.hidden = box.children.length === 0;
   }
 
   /* ---------- Filtering (both filters work together) ---------- */
