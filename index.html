@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zifaan | Senior Graphic Designer &amp; Art Director</title>
+  <meta name="description" content="Portfolio of Zifaan, Senior Graphic Designer and Art Director with 17+ years of experience in brand identity, packaging, key visuals and event experiences across Singapore, Malaysia and the region.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&family=Urbanist:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">ZIFAAN</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Portfolio</p>
+        <h1 class="hero-title">Senior Graphic Designer &amp; Art Director</h1>
+        <p class="hero-text">
+          17+ years of experience crafting brand identities, packaging, key visuals,
+          and large-scale event experiences across Singapore, Malaysia, and the region.
+        </p>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="work" id="work">
+      <div class="container">
+        <h2 class="section-title">Selected Work</h2>
+
+        <!-- Category filter -->
+        <div class="filter-group">
+          <p class="filter-label">Category</p>
+          <div class="filter-bar" id="category-filters" role="group" aria-label="Filter by category">
+            <button type="button" class="tab is-active" data-category="All" aria-pressed="true">All</button>
+            <button type="button" class="tab" data-category="Branding" aria-pressed="false">Branding</button>
+            <button type="button" class="tab" data-category="Print" aria-pressed="false">Print</button>
+            <button type="button" class="tab" data-category="Events" aria-pressed="false">Events</button>
+            <button type="button" class="tab" data-category="Packaging" aria-pressed="false">Packaging</button>
+            <button type="button" class="tab" data-category="Key Visuals" aria-pressed="false">Key Visuals</button>
+            <button type="button" class="tab" data-category="Digital" aria-pressed="false">Digital</button>
+          </div>
+        </div>
+
+        <!-- Client filter (pills are built from projects.json) -->
+        <div class="filter-group">
+          <p class="filter-label">Client</p>
+          <div class="filter-bar" id="client-filters" role="group" aria-label="Filter by client">
+            <button type="button" class="pill is-active" data-client="All Clients" aria-pressed="true">All Clients</button>
+          </div>
+        </div>
+
+        <!-- Project grid -->
+        <div class="grid" id="project-grid" aria-live="polite"></div>
+        <p class="empty-message" id="empty-message" hidden>No projects match these filters yet. Try another combination.</p>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+      <div class="container about-inner">
+        <h2 class="section-title">About</h2>
+        <div class="about-body">
+          <p class="about-lead">
+            I'm Zifaan, a senior graphic designer and art director who turns ideas into
+            clear, memorable visuals.
+          </p>
+          <p>
+            For over 17 years I've worked across brand identity, packaging, print, key visuals
+            and large-scale event experiences. My work spans Singapore, Malaysia and the wider
+            region, from small print jobs to big stage and venue branding.
+          </p>
+          <h3 class="mini-title">Selected Clients</h3>
+          <ul class="client-list">
+            <li>McDonald's</li>
+            <li>Marina Bay Sands</li>
+            <li>TikTok</li>
+            <li>Etihad Airways</li>
+            <li>Fresh Events Asia</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <p class="contact-lead">Have a project in mind? Let's talk.</p>
+        <a class="contact-email" href="mailto:zifaan@zifaangraphic.com">zifaan@zifaangraphic.com</a>
+        <p class="contact-links">
+          <a href="https://www.behance.net/your-behance-name" target="_blank" rel="noopener noreferrer">Behance</a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Zifaan. All rights reserved.</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- Full view project gallery -->
+  <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-bar">
+      <div class="container modal-bar-inner">
+        <button type="button" class="back-btn" id="modal-back">&larr; Back to Work</button>
+      </div>
+    </div>
+    <div class="modal-scroll">
+      <article class="container modal-content">
+        <header class="modal-head">
+          <p class="modal-tag" id="modal-category"></p>
+          <h2 class="modal-title" id="modal-title"></h2>
+          <dl class="modal-meta">
+            <div><dt>Client</dt><dd id="modal-client"></dd></div>
+            <div><dt>Role</dt><dd id="modal-role"></dd></div>
+            <div><dt>Year</dt><dd id="modal-year"></dd></div>
+          </dl>
+          <p class="modal-desc" id="modal-desc"></p>
+        </header>
+        <div class="modal-gallery" id="modal-gallery"></div>
+        <div class="modal-footer">
+          <button type="button" class="back-btn" id="modal-back-bottom">&larr; Back to Work</button>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

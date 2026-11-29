@@ -1,0 +1,64 @@
+[
+  {
+    "id": "mcdonalds-brand-refresh",
+    "title": "Seasonal Brand Campaign",
+    "client": "McDonald's",
+    "category": "Branding",
+    "role": "Art Director",
+    "year": "2024",
+    "description": "SAMPLE PROJECT. Replace this text with your own story. A seasonal campaign look that kept the brand bold and friendly across menu boards, packaging and in-store displays. Describe your goal, your idea and the result here.",
+    "thumbnail": "https://placehold.co/900x600/EAEAE6/111111?text=McDonald%27s+Thumbnail",
+    "images": [
+      "https://placehold.co/1200x800/EAEAE6/111111?text=McDonald%27s+Image+1",
+      "https://placehold.co/1200x800/DCDCD7/111111?text=McDonald%27s+Image+2",
+      "https://placehold.co/1200x800/EAEAE6/111111?text=McDonald%27s+Image+3"
+    ]
+  },
+  {
+    "id": "mbs-event-key-visual",
+    "title": "Venue Launch Key Visual",
+    "client": "Marina Bay Sands",
+    "category": "Key Visuals",
+    "role": "Senior Graphic Designer",
+    "year": "2024",
+    "description": "SAMPLE PROJECT. Replace this text with your own story. A key visual system for a large venue event, made to work on signage, screens and printed invitations. Describe the idea, the process and what you delivered.",
+    "thumbnail": "https://placehold.co/900x600/E4E4DF/111111?text=Marina+Bay+Sands+Thumbnail",
+    "images": [
+      "https://placehold.co/1200x800/E4E4DF/111111?text=Marina+Bay+Sands+Image+1",
+      "https://placehold.co/1200x800/D6D6D1/111111?text=Marina+Bay+Sands+Image+2",
+      "https://placehold.co/1200x800/E4E4DF/111111?text=Marina+Bay+Sands+Image+3",
+      "https://placehold.co/1200x800/D6D6D1/111111?text=Marina+Bay+Sands+Image+4"
+    ]
+  },
+  {
+    "id": "tiktok-social-campaign",
+    "title": "Creator Campaign Visuals",
+    "client": "TikTok",
+    "category": "Digital",
+    "role": "Art Director",
+    "year": "2025",
+    "description": "SAMPLE PROJECT. Replace this text with your own story. A set of digital visuals for a creator campaign, designed to stay sharp on small phone screens and bigger event screens. Add your real project details here.",
+    "thumbnail": "https://placehold.co/900x600/EDEDE9/111111?text=TikTok+Thumbnail",
+    "images": [
+      "https://placehold.co/1200x800/EDEDE9/111111?text=TikTok+Image+1",
+      "https://placehold.co/1200x800/DEDEDA/111111?text=TikTok+Image+2",
+      "https://placehold.co/1200x800/EDEDE9/111111?text=TikTok+Image+3"
+    ]
+  },
+  {
+    "id": "fresh-events-asia-race-branding",
+    "title": "Regional Race Event Branding",
+    "client": "Fresh Events Asia",
+    "category": "Events",
+    "role": "Creative Design Consultant",
+    "year": "2026",
+    "description": "SAMPLE PROJECT. Replace this text with your own story. Art direction for a regional event series, covering the look and feel, on-site graphics and printed materials. Add your real project details here.",
+    "thumbnail": "https://placehold.co/900x600/E8E8E3/111111?text=Fresh+Events+Asia+Thumbnail",
+    "images": [
+      "https://placehold.co/1200x800/E8E8E3/111111?text=Fresh+Events+Asia+Image+1",
+      "https://placehold.co/1200x800/D9D9D4/111111?text=Fresh+Events+Asia+Image+2",
+      "https://placehold.co/1200x800/E8E8E3/111111?text=Fresh+Events+Asia+Image+3",
+      "https://placehold.co/1200x800/D9D9D4/111111?text=Fresh+Events+Asia+Image+4"
+    ]
+  }
+]
