@@ -201,5 +201,19 @@
       "url": "https://www.linkedin.com/in/zifaan-graphic-aung-naing",
       "enabled": true
     }
+  ],
+  "categories": [
+    {
+      "name": "Branding",
+      "enabled": true
+    },
+    {
+      "name": "Print",
+      "enabled": true
+    },
+    {
+      "name": "Events",
+      "enabled": true
+    }
   ]
 }
