@@ -214,6 +214,10 @@
     {
       "name": "Events",
       "enabled": true
+    },
+    {
+      "name": "Logo Design",
+      "enabled": true
     }
   ]
 }
