@@ -1,10 +1,9 @@
 {
-  "showClientFilter": true,
+  "showClientFilter": false,
   "filterClients": [
     "McDonald's",
     "Marina Bay Sands",
-    "TikTok",
-    "Fresh Events Asia"
+    "TikTok"
   ],
   "projects": [
     {
