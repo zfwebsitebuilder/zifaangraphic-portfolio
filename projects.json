@@ -188,6 +188,78 @@
         "images/mcchef-02-mx25xvdya7p.jpg",
         "images/mcchef-03-mx25xw1vhnw.jpg"
       ]
+    },
+    {
+      "id": "serangoon-secondary-school-yearbook-2024",
+      "title": "Serangoon Secondary School Yearbook 2024",
+      "client": "Serangoon Secondary School (Singapore)",
+      "category": "Print",
+      "role": "Senior Graphic Designer",
+      "year": "2024",
+      "description": "Multi-page editorial design, layout grid system, and print production for a full-color school yearbook publication.",
+      "challenge": "Organize hundreds of student portraits, school milestones, event photos, and editorial articles into an engaging, easy-to-read hardcover publication under strict print deadlines.",
+      "approach": "Designed a clean editorial grid system with distinct section dividers, consistent typography, and balanced photo layouts. Managed color correction, pagination checks, and print-ready pre-press files to ensure accurate color output.",
+      "deliverables": [
+        "Cover Design",
+        "Editorial Layout & Grid System",
+        "Section Dividers & Typography System",
+        "Print-Ready Pre-Press Production Files"
+      ],
+      "thumbnail": "images/01-serangoon-cover-mx6cj7p1ntd.jpg",
+      "images": [
+        "images/01-serangoon-cover-mx6cjcvgpk1.jpg",
+        "images/02-serangoon-mx6cjdoxee1.jpg",
+        "images/03-serangoon-mx6cjkbh7n8.jpg"
+      ]
+    },
+    {
+      "id": "change-u-international-college-campus-office-brand",
+      "title": "Change U International College - Campus & Office Branding",
+      "client": "Change U International College Myanmar",
+      "category": "Branding",
+      "role": "Senior Graphic Designer",
+      "year": "2022",
+      "description": "Environmental wall graphics, directional signage, and spatial branding for an international college campus and office interior.",
+      "challenge": "Transform plain office and classroom interiors into an inspiring, modern academic environment that reflects the college's brand identity and helps visitors navigate the space.",
+      "approach": "Developed custom wall murals, typographic feature walls, and clean directional signage tailored to exact interior wall dimensions and material finishes. Prepared scaled production artwork for smooth vendor printing and installation.",
+      "deliverables": [
+        "Environmental Wall Graphics",
+        "Interior Feature Wall Typography",
+        "Directional & Room Signage",
+        "Scaled Print Production Files"
+      ],
+      "thumbnail": "images/01-change-u-cover-mx6cgypp2au.jpg",
+      "images": [
+        "images/01-change-u-cover-mx6ch7c5tu0.jpg",
+        "images/02-change-u-mx6ch8048dy.jpg",
+        "images/03-change-u-mx6ch9hziz6.jpg",
+        "images/04-change-u-mx6chbjbapa.jpg",
+        "images/05-change-u-mx6chcuyyol.jpg"
+      ]
+    },
+    {
+      "id": "job-nation-career-fair-branding-campaign",
+      "title": "Job Nation - Career Fair Branding & Campaign",
+      "client": "JobNet Myanmar",
+      "category": "Events",
+      "role": "Senior Graphic & Video Designer",
+      "year": "2022",
+      "description": "Full event branding, stage graphics, and multi-channel promotional visuals for Myanmar's flagship career fair.",
+      "challenge": "Create a unified, high-visibility event identity for a large-scale career fair that attracts job seekers and corporate exhibitors across print, outdoor, and digital channels.",
+      "approach": "Built a bold visual campaign system adaptable across venue banners, stage backdrops, exhibitor booths, and social media promotions. Coordinated artwork sizes and print specs across multiple venue vendors while producing promotional motion graphics to drive registrations.",
+      "deliverables": [
+        "Event Key Visual",
+        "Stage & Venue Backdrops",
+        "Exhibitor Booth Graphics",
+        "Outdoor Banners & Standees",
+        "Digital & Video Promo Assets"
+      ],
+      "thumbnail": "images/01-jobnet-cover-mx6bqpacxel.jpg",
+      "images": [
+        "images/01-jobnet-cover-mx6bqxxnm0v.jpg",
+        "images/02-jobnet-mx6bqz7z3lg.jpg",
+        "images/03-jobnet-mx6br63jgmw.jpg"
+      ]
     }
   ],
   "socialLinks": [
