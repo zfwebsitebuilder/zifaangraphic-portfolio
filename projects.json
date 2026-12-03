@@ -3,6 +3,55 @@
   "filterClients": [],
   "projects": [
     {
+      "id": "kong-hwa-school-bilingual-student-anthology-yearbo",
+      "title": "Kong Hwa School - Bilingual Student Anthology & Yearbook (Our Written Fruits 2023)",
+      "client": "Kong Hwa School (Singapore)",
+      "category": "Print",
+      "role": "Senior Graphic Designer",
+      "year": "2023",
+      "description": "Editorial book design, custom cover illustration direction, and pre-press production for Kong Hwa School's 2023 dual-language student writing anthology and yearbook in English (Our Written Fruits) and Simplified Chinese (果香集).",
+      "challenge": "Produce two complete, matching print editions in English and Simplified Chinese for a prominent bilingual primary school in Singapore. Because I do not read or write Chinese, handling hundreds of student essays, teacher credits, and multi-column tables of contents required an airtight verification workflow to prevent broken characters, awkward line breaks, or pagination mismatches.",
+      "approach": "Created a cohesive visual theme centered on a hand-painted watercolor fruit tree motif symbolizing student growth across grade levels. To manage the Chinese edition accurately, I combined AI translation and text-verification tools with structured InDesign style sheets, checking character spacing, punctuation rules, and dot-leader tables of contents against the school editorial committee's proofs. Every spread was built on a clean grid with custom section dividers and print-ready bleed and color specs.",
+      "deliverables": [
+        "Dual-Language Book Cover Design (English & Simplified Chinese Editions)",
+        "Spine & Hardcover Print Packaging Layout",
+        "Multi-Page Editorial Grid & Typography System",
+        "Bilingual Table of Contents & Section Dividers",
+        "Print-Ready Pre-Press Production Files"
+      ],
+      "thumbnail": "images/01-kong-hwa-singapore-mx6i1vo583c.jpg",
+      "images": [
+        "images/02-kong-hwa-singapore-mx6i1zp3ctg.jpg",
+        "images/03-kong-hwa-singapore-copy-mx6i215lu01.jpg",
+        "images/04-kong-hwa-singapore-mx6i27o004h.jpg",
+        "images/05-kong-hwa-singapore-mx6i2dh85mc.jpg"
+      ]
+    },
+    {
+      "id": "redline-fitness-event-identity-merchandise",
+      "title": "REDLINE - Fitness Event Identity & Merchandise",
+      "client": "Fresh Events Asia",
+      "category": "Events",
+      "role": "Creative Design Consultant",
+      "year": "2026",
+      "description": "Visual identity, event branding, apparel, and finisher medal design for a high-intensity functional fitness competition in Kuala Lumpur.",
+      "challenge": "Build a sharp, athletic visual identity for a competitive fitness event that stands out across arena branding, athlete apparel, and digital promotions.",
+      "approach": "Directed a bold visual system combining strong geometric typography, high-contrast colors, and custom race collateral. Extended the identity across finisher medals, race apparel, event signage, and social media templates.",
+      "deliverables": [
+        "Event Visual Identity & Key Visual",
+        "Finisher Medal Design",
+        "Athlete Apparel & Merchandise",
+        "Arena Signage & Event Collateral",
+        "Social Media Campaign Templates"
+      ],
+      "thumbnail": "images/front-mx6gse72gmf.jpg",
+      "images": [
+        "images/rl26kl-026-02-12-t-shirt-mockup-back-mx6gsjt09pk.jpg",
+        "images/rl26kl-026-02-12-t-shirt-mockup-front-mx6gsktz8cn.jpg",
+        "images/rlkl26-towel-06-mx6gslmesh9.jpg"
+      ]
+    },
+    {
       "id": "mcdonalds-brand-refresh",
       "title": "The Music Run - Global Event Rebrand & Visual Identity",
       "client": "Fresh Events Asia",
