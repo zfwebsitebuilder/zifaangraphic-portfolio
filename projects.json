@@ -1,5 +1,5 @@
 {
-  "showClientFilter": false,
+  "showClientFilter": true,
   "filterClients": [],
   "projects": [
     {
