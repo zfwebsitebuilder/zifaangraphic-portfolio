@@ -471,6 +471,11 @@
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/in/zifaan-graphic-aung-naing",
       "enabled": true
+    },
+    {
+      "label": "WhatsApp",
+      "url": "https://wa.me/60123456789",
+      "enabled": true
     }
   ],
   "categories": [
