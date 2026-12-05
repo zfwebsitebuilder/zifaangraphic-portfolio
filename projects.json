@@ -1,6 +1,8 @@
 {
   "showClientFilter": true,
-  "filterClients": [],
+  "filterClients": [
+    "Fresh Events Asia"
+  ],
   "projects": [
     {
       "id": "mcdonalds-brand-refresh",
