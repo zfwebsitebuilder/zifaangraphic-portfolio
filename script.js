@@ -4,6 +4,7 @@
    - Category + client filters (work together)
    - Full view gallery
    - Scroll reveal, skill bars, hero photo parallax
+   - Hero portrait (siteText.heroImage) + auto-hide empty Selected Clients
    ========================================================== */
 
 (function () {
@@ -49,6 +50,21 @@
 
   // Footer year
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ==========================================================
+     Selected Clients: hide the whole block (heading too) when empty
+     ========================================================== */
+  function updateClientBlock() {
+    var list = document.querySelector('.client-list');
+    if (!list) { return; }
+    var block = document.getElementById('client-block') || list.parentNode;
+    var hasClients = Array.prototype.some.call(list.querySelectorAll('li'), function (li) {
+      return li.textContent.trim() !== '';
+    });
+    block.hidden = !hasClients;
+  }
+
+  updateClientBlock();
 
   /* ==========================================================
      Scroll reveal
@@ -141,6 +157,28 @@
     updateParallax();
   }
 
+  /* ---------- Hero portrait (siteText.heroImage in projects.json) ---------- */
+  var DEFAULT_HERO = 'images/profile.jpg';
+  var HERO_PLACEHOLDER = 'https://placehold.co/600x720/EAEAE6/111111?text=Zifaan+Photo';
+
+  function applyHeroImage(settings) {
+    if (!heroImg) { return; }
+    var siteText = (settings && settings.siteText) || {};
+    var src = String(siteText.heroImage || '').trim() || DEFAULT_HERO;
+    if (heroImg.getAttribute('src') === src) { return; }
+
+    // If the new photo fails, fall back to the default portrait, then the placeholder
+    heroImg.onerror = function () {
+      if (heroImg.getAttribute('src') !== DEFAULT_HERO) {
+        heroImg.src = DEFAULT_HERO;
+      } else {
+        heroImg.onerror = null;
+        heroImg.src = HERO_PLACEHOLDER;
+      }
+    };
+    heroImg.src = src;
+  }
+
   /* ==========================================================
      Load projects.json
      ========================================================== */
@@ -153,6 +191,7 @@
       .then(function (data) {
         var settings = Array.isArray(data) ? {} : data;
         state.projects = Array.isArray(data) ? data : (data.projects || []);
+        applyHeroImage(settings);
         setupCategoryTabs(settings);
         setupClientFilter(settings);
         renderSocialLinks(settings);

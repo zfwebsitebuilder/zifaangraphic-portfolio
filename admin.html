@@ -421,6 +421,20 @@
     }
     .cover-fields { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 
+    /* Hero portrait photo (Site Text tab) */
+    .hero-pic-box { display: flex; gap: 18px; align-items: flex-start; }
+    .hero-pic-preview {
+      width: 120px; height: 144px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      flex: 0 0 auto;
+    }
+    .hero-pic-fields { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+    .hero-pic-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-pic-path { font-size: 12.5px; color: var(--muted); word-break: break-all; margin: 0; }
+
     .dropzone {
       border: 1.5px dashed #c9c9c4;
       border-radius: 12px;
@@ -688,6 +702,21 @@
             <span class="field-label">Hero Title</span>
             <input type="text" id="t-hero-title" data-text-field>
           </label>
+          <div class="field">
+            <span class="field-label">Hero Portrait Photo</span>
+            <div class="hero-pic-box">
+              <img class="hero-pic-preview" id="hero-pic-preview" alt="Current hero portrait">
+              <div class="hero-pic-fields">
+                <div class="hero-pic-actions">
+                  <button type="button" class="btn btn-sm" id="hero-pic-btn">Upload / Change Photo</button>
+                  <button type="button" class="btn btn-sm" id="hero-pic-reset" hidden>Use Default Photo</button>
+                  <input type="file" id="hero-pic-file" accept="image/*" hidden>
+                </div>
+                <p class="hero-pic-path" id="hero-pic-path"></p>
+                <p class="hint">A tall photo works best (about 5:6). It is resized automatically so your site stays fast.</p>
+              </div>
+            </div>
+          </div>
           <label class="field">
             <span class="field-label">Hero Bio</span>
             <textarea id="t-hero-text" rows="3" data-text-field></textarea>
@@ -871,7 +900,9 @@
     imagesDir: 'images',
     tokenKey: 'zifaan_admin_token',
     maxImageMB: 25,
-    maxImageSide: 2400
+    maxImageSide: 2400,
+    heroImageSide: 1600,
+    defaultHeroImage: 'images/profile.jpg'
   };
 
   // Starting categories (used only if projects.json has no category list yet)
@@ -1141,6 +1172,7 @@
         renderProjects();
         renderFilter();
         loadSiteText();
+        renderHeroPhoto();
         renderSocial();
         renderCategories();
         updateStatus();
@@ -1479,7 +1511,8 @@
     return CONFIG.imagesDir + '/' + base + '-' + stamp + '.' + ext;
   }
 
-  function uploadImages(fileList) {
+  function uploadImages(fileList, prepare) {
+    prepare = prepare || prepareImage;
     var files = Array.prototype.slice.call(fileList || []).filter(function (f) { return /^image\//.test(f.type); });
     if (!files.length) {
       toast('Please choose image files (JPG, PNG, WebP, GIF or SVG).', 'error', 5000);
@@ -1493,7 +1526,7 @@
     files.forEach(function (file, i) {
       chain = chain.then(function () {
         updateToast(progress, 'Uploading image ' + (i + 1) + ' of ' + files.length + '…');
-        return prepareImage(file)
+        return prepare(file)
           .then(function (ready) {
             if (ready.size > CONFIG.maxImageMB * 1024 * 1024) {
               throw new Error('it is larger than ' + CONFIG.maxImageMB + ' MB');
@@ -1727,7 +1760,7 @@
       if (next && next.nodeType === 3 && !next.textContent.trim()) { next.remove(); }
       p.remove();
     });
-    var anchor = body.querySelector('.mini-title');
+    var anchor = body.querySelector(':scope > .client-block') || body.querySelector(':scope > .mini-title');
     if (!anchor) {
       var lead = body.querySelector('.about-lead');
       anchor = lead ? lead.nextSibling : null;
@@ -1749,10 +1782,93 @@
       ul.appendChild(doc.createTextNode('\n            '));
       ul.appendChild(li);
     });
-    ul.appendChild(doc.createTextNode('\n          '));
+    ul.appendChild(doc.createTextNode('\n            '));
+
+    // Hide the whole "Selected Clients" block (heading too) when the list is empty
+    var clientBlock = doc.querySelector('.client-block');
+    if (clientBlock) {
+      if (ul.querySelector('li')) { clientBlock.removeAttribute('hidden'); }
+      else { clientBlock.setAttribute('hidden', ''); }
+    }
+
+    // Hero portrait photo (the live site also reads siteText.heroImage)
+    var heroImgEl = doc.querySelector('.hero-photo img');
+    if (heroImgEl) { heroImgEl.setAttribute('src', getHeroImage() || CONFIG.defaultHeroImage); }
 
     return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML + '\n';
   }
+
+  /* =====================================================
+     HERO PORTRAIT (saved in projects.json as siteText.heroImage)
+     ===================================================== */
+  function getHeroImage() {
+    var st = S.data && S.data.siteText;
+    return (st && typeof st.heroImage === 'string') ? st.heroImage.trim() : '';
+  }
+
+  function renderHeroPhoto() {
+    var path = getHeroImage();
+    var shown = path || CONFIG.defaultHeroImage;
+    setPreview($('#hero-pic-preview'), shown);
+    $('#hero-pic-path').textContent = path ? path : shown + ' (default photo)';
+    $('#hero-pic-reset').hidden = !path;
+  }
+
+  function setHeroImage(path) {
+    if (!S.data.siteText || typeof S.data.siteText !== 'object') { S.data.siteText = {}; }
+    S.data.siteText.heroImage = path;
+    markDirty('projects');
+    if (S.textOk) { markDirty('index'); }  // also writes the photo into index.html (no flash on load)
+    renderHeroPhoto();
+  }
+
+  // Portrait-friendly resize: longest side max 1600px, saved as a clean JPG
+  function prepareHeroImage(file) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { return Promise.resolve(file); }
+
+    return loadImage(file).then(function (res) {
+      var img = res.img;
+      var w = img.naturalWidth;
+      var h = img.naturalHeight;
+      var scale = Math.min(1, CONFIG.heroImageSide / Math.max(w, h));
+      URL.revokeObjectURL(res.url);
+
+      if (scale === 1 && file.type === 'image/jpeg' && file.size < 600 * 1024) { return file; }
+
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.round(w * scale);
+      canvas.height = Math.round(h * scale);
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#EAEAE6';  // soft background behind any transparent PNG areas
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      return new Promise(function (resolve) {
+        canvas.toBlob(function (blob) {
+          if (!blob) { resolve(file); return; }
+          var base = file.name.replace(/\.[^.]+$/, '') || 'hero-portrait';
+          resolve(new File([blob], 'hero-' + base + '.jpg', { type: 'image/jpeg' }));
+        }, 'image/jpeg', 0.86);
+      });
+    }).catch(function () { return file; });
+  }
+
+  $('#hero-pic-btn').addEventListener('click', function () { $('#hero-pic-file').click(); });
+  $('#hero-pic-file').addEventListener('change', function (e) {
+    var input = e.target;
+    uploadImages(input.files, prepareHeroImage).then(function (paths) {
+      if (paths.length) {
+        setHeroImage(paths[0]);
+        toast('New hero photo ready. Click "Save & Publish to Website" to put it live.', 'success', 5000);
+      }
+    });
+    input.value = '';
+  });
+  $('#hero-pic-reset').addEventListener('click', function () {
+    setHeroImage('');
+    toast('Default photo will be used. Click Publish to update your website.', '', 4000);
+  });
 
   /* =====================================================
      CATEGORIES (saved in projects.json as "categories")
@@ -2038,6 +2154,8 @@
       if (p.thumbnail) { used[p.thumbnail] = true; }
       (p.images || []).forEach(function (src) { used[src] = true; });
     });
+    var hero = getHeroImage();
+    if (hero) { used[hero] = true; }
     return Object.keys(S.pendingBlobs).filter(function (path) { return used[path]; });
   }
 
