@@ -3,6 +3,27 @@
   "filterClients": [],
   "projects": [
     {
+      "id": "mettler-toledo-product-inspection-rental-campaign",
+      "title": "METTLER TOLEDO - Product Inspection Rental Campaign",
+      "client": "METTLER TOLEDO",
+      "category": "Key Visuals",
+      "role": "Senior Graphic Designer",
+      "year": "2025",
+      "description": "Multi-slide B2B digital campaign and visual carousel designed to promote METTLER TOLEDO's flexible rental program for industrial product inspection systems.",
+      "challenge": "Communicate the operational and financial advantages of renting industrial product inspection equipment to manufacturing and quality-control decision-makers in a clear, scannable format while adhering strictly to METTLER TOLEDO's global brand guidelines.",
+      "approach": "Developed a cohesive multi-slide visual system built on METTLER TOLEDO's corporate blue, vibrant green accents, and clean light-grey backgrounds. Structured each slide around bold typographic headlines, circular photo masks, custom monochrome line icons, and clear call-to-action buttons, anchored by a consistent bottom contact bar and product imagery of the C31 StandardLine Checkweigher.",
+      "deliverables": [
+        "Campaign Cover Visual (C31 StandardLine Checkweigher Feature)",
+        "Multi-Slide B2B Carousel Artworks (6-Slide Sequence)",
+        "Custom Line Iconography & Circular Photo Collage Layouts",
+        "Regional Sales & Service Contact End-Card (Malaysia)"
+      ],
+      "thumbnail": "images/mettler-toledo-ig-mxbtgkehbfq.jpg",
+      "images": [
+        "images/mettler-toledo-ig-mxbtgpxroqt.jpg"
+      ]
+    },
+    {
       "id": "mcdonalds-brand-refresh",
       "title": "The Music Run - Global Event Rebrand & Visual Identity",
       "client": "Fresh Events Asia",
