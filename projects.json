@@ -3,6 +3,32 @@
   "filterClients": [],
   "projects": [
     {
+      "id": "batik-boutique-songket-inspired-textile-pattern",
+      "title": "Batik Boutique - Songket-Inspired Textile Pattern",
+      "client": "Batik Boutique",
+      "category": "Branding",
+      "role": "Creative Art Director",
+      "year": "2025",
+      "description": "Custom woven-inspired textile patterns and e-commerce campaign visuals for Batik Boutique, translating the brand's geometric logo mark into contemporary apparel designs.",
+      "challenge": "Develop a repeatable textile pattern and digital storefront narrative that honors traditional Malaysian craftsmanship while appealing to modern, everyday fashion buyers.",
+      "approach": "Deconstructed the Batik Boutique icon into rectilinear base components and rebuilt them on a pixelated grid to mimic the geometric weft and warp weaving structure of traditional Songket. Applied the final seamless pattern across multiple colorways (slate blue with periwinkle motifs and warm taupe with cream motifs) on short-sleeved Cuban shirt mockups, paired with direct, artisan-focused e-commerce messaging highlighting authentic handmade batik.",
+      "deliverables": [
+        "Songket-Inspired Geometric Pattern System",
+        "Multi-Colorway Textile Repeats",
+        "Short-Sleeved Batik Shirt Mockup",
+        "E-Commerce Storefront & Collection Copy Direction"
+      ],
+      "thumbnail": "images/batik-boutique-men-shirt-mockup-02-my8nijb2nr6.jpg",
+      "images": [
+        "images/batik-boutique-men-shirt-mockup-01-my8nisfp78f.jpg",
+        "images/batik-boutique-men-shirt-mockup-02-my8niuh4mec.jpg",
+        "images/batik-boutique-wip1-my8nlu7yjy8.jpg",
+        "images/batik-boutique-wip2-my8nlva93hc.jpg",
+        "images/batik-boutique-wip3-my8nlwyfzvq.jpg",
+        "images/batik-boutique-wip4-my8nlylaj3d.jpg"
+      ]
+    },
+    {
       "id": "mcdonalds-brand-refresh",
       "title": "The Music Run - Global Event Rebrand & Visual Identity",
       "client": "Fresh Events Asia",
@@ -268,26 +294,26 @@
       ]
     },
     {
-      "id": "singapore-land-group-2021-annual-report",
-      "title": "Singapore Land Group - 2021 Annual Report",
-      "client": "Singapore Land Group Limited",
-      "category": "Annual Report",
+      "id": "serangoon-secondary-school-yearbook-2024",
+      "title": "Serangoon Secondary School Yearbook 2024",
+      "client": "Serangoon Secondary School (Singapore)",
+      "category": "Print",
       "role": "Senior Graphic Designer",
-      "year": "2021",
-      "description": "Corporate annual report editorial design, typographic hierarchy, and print layout for Singapore Land Group's 2021 publication, showcasing commercial properties and corporate governance reports.",
-      "challenge": "Structure a comprehensive 170+ page corporate and financial report for a major Singapore property developer, balancing architectural photography, property portfolio reviews, and dense financial statements in a clean, authoritative layout.",
-      "approach": "Designed an executive navy-and-gold cover anchored by architectural building silhouettes and bold serif numerals. Inside, created a disciplined editorial grid featuring oversized gold drop caps for property highlights (such as Clifford Centre and SGX Centre 2), structured tables of contents, and generous white space to ensure effortless readability across corporate and financial sections.",
+      "year": "2024",
+      "description": "Multi-page editorial design, layout grid system, and print production for a full-color school yearbook publication.",
+      "challenge": "Organize hundreds of student portraits, school milestones, event photos, and editorial articles into an engaging, easy-to-read hardcover publication under strict print deadlines.",
+      "approach": "Designed a clean editorial grid system with distinct section dividers, consistent typography, and balanced photo layouts. Managed color correction, pagination checks, and print-ready pre-press files to ensure accurate color output.",
       "deliverables": [
-        "Annual Report Cover & Spine Design",
-        "Multi-Page Editorial Grid & Typography System",
-        "Property Portfolio & Corporate Profile Spreads",
-        "Financial & Governance Layout Formatting",
+        "Cover Design",
+        "Editorial Layout & Grid System",
+        "Section Dividers & Typography System",
         "Print-Ready Pre-Press Production Files"
       ],
-      "thumbnail": "images/ar-04-mxap47pea08.jpg",
+      "thumbnail": "images/01-serangoon-cover-mx6cj7p1ntd.jpg",
       "images": [
-        "images/ar-04-mxap4burozy.jpg",
-        "images/ar-05-mxap4d2akf5.jpg"
+        "images/01-serangoon-cover-mx6cjcvgpk1.jpg",
+        "images/02-serangoon-mx6cjdoxee1.jpg",
+        "images/03-serangoon-mx6cjkbh7n8.jpg"
       ]
     },
     {
@@ -316,6 +342,54 @@
       ]
     },
     {
+      "id": "maris-stella-high-school-2024-yearbook-publication",
+      "title": "Maris Stella High School - 2024 Yearbook Publication Design",
+      "client": "Maris Stella High School (Singapore)",
+      "category": "Print",
+      "role": "Art Direction, Editorial Design, Layout Optimization",
+      "year": "2024",
+      "description": "A comprehensive bilingual editorial and publication design for Maris Stella High School's 2024 yearbook. The project balances the school's heritage with a fresh, youthful visual identity while structuring dense student rosters, achievements, and photography into a clean, readable layout.",
+      "challenge": "Organize extensive bilingual (English and Chinese) school data, including teacher-in-charge lists, executive committee rosters, key achievements, and large volumes of CCA event photography, into an engaging, cohesive annual publication without visual clutter.",
+      "approach": "The cover concept is inspired by the hopes, dreams, and limitless future of graduating students. It features two smiling teenage schoolboys wearing backpacks looking upward toward a brighter tomorrow, layered against a starry blue night sky silhouette in a double-exposure style to symbolize their aspirations coming true. Bold traditional Chinese calligraphy balances the top right, while the school motto anchors the bottom right alongside a subtle architectural watermark of the campus. Inside, a structured multi-column grid with generous whitespace pairs a classic serif typeface for section headers with a clean modern sans-serif for body lists. Structured data blocks are offset by staggered, scrapbook-style photo collages accented by soft blue watercolor brushstrokes. Executed using Adobe InDesign (typography and layout), Adobe Photoshop (image editing and compositing), and Adobe Illustrator (vector assets).",
+      "deliverables": [
+        "Yearbook Cover Illustration & Layout",
+        "Back Cover & School Contact Directory",
+        "Multi-Page Editorial Grid & Master Templates",
+        "Bilingual (English & Chinese) Typography System",
+        "CCA Photo Collages & Watercolor Graphic Elements",
+        "Print-Ready Pre-Press Production Files"
+      ],
+      "thumbnail": "images/maris-stella-high-school-01-my8i9mdjadm.jpg",
+      "images": [
+        "images/maris-stella-high-school-01-my8ia8w59vp.jpg",
+        "images/maris-stella-high-school-02-my8iaah43dg.jpg",
+        "images/maris-stella-high-school-03-my8iabkx8me.jpg"
+      ]
+    },
+    {
+      "id": "singapore-land-group-2021-annual-report",
+      "title": "Singapore Land Group - 2021 Annual Report",
+      "client": "Singapore Land Group Limited",
+      "category": "Annual Report",
+      "role": "Senior Graphic Designer",
+      "year": "2021",
+      "description": "Corporate annual report editorial design, typographic hierarchy, and print layout for Singapore Land Group's 2021 publication, showcasing commercial properties and corporate governance reports.",
+      "challenge": "Structure a comprehensive 170+ page corporate and financial report for a major Singapore property developer, balancing architectural photography, property portfolio reviews, and dense financial statements in a clean, authoritative layout.",
+      "approach": "Designed an executive navy-and-gold cover anchored by architectural building silhouettes and bold serif numerals. Inside, created a disciplined editorial grid featuring oversized gold drop caps for property highlights (such as Clifford Centre and SGX Centre 2), structured tables of contents, and generous white space to ensure effortless readability across corporate and financial sections.",
+      "deliverables": [
+        "Annual Report Cover & Spine Design",
+        "Multi-Page Editorial Grid & Typography System",
+        "Property Portfolio & Corporate Profile Spreads",
+        "Financial & Governance Layout Formatting",
+        "Print-Ready Pre-Press Production Files"
+      ],
+      "thumbnail": "images/ar-04-mxap47pea08.jpg",
+      "images": [
+        "images/ar-04-mxap4burozy.jpg",
+        "images/ar-05-mxap4d2akf5.jpg"
+      ]
+    },
+    {
       "id": "mock-proper-brand-identity-zero-proof-beverage-cam",
       "title": "Mock & Proper - Brand Identity & Zero-Proof Beverage Campaign",
       "client": "Mock & Proper",
@@ -339,29 +413,6 @@
         "images/mockandproper-ad2-sunset-mxbuk5bnsxq.jpg",
         "images/mockandproper-ad3-family-mxbuk6gdnib.jpg",
         "images/mockandproper-ad4-drink-mxbuk7msx3k.jpg"
-      ]
-    },
-    {
-      "id": "serangoon-secondary-school-yearbook-2024",
-      "title": "Serangoon Secondary School Yearbook 2024",
-      "client": "Serangoon Secondary School (Singapore)",
-      "category": "Print",
-      "role": "Senior Graphic Designer",
-      "year": "2024",
-      "description": "Multi-page editorial design, layout grid system, and print production for a full-color school yearbook publication.",
-      "challenge": "Organize hundreds of student portraits, school milestones, event photos, and editorial articles into an engaging, easy-to-read hardcover publication under strict print deadlines.",
-      "approach": "Designed a clean editorial grid system with distinct section dividers, consistent typography, and balanced photo layouts. Managed color correction, pagination checks, and print-ready pre-press files to ensure accurate color output.",
-      "deliverables": [
-        "Cover Design",
-        "Editorial Layout & Grid System",
-        "Section Dividers & Typography System",
-        "Print-Ready Pre-Press Production Files"
-      ],
-      "thumbnail": "images/01-serangoon-cover-mx6cj7p1ntd.jpg",
-      "images": [
-        "images/01-serangoon-cover-mx6cjcvgpk1.jpg",
-        "images/02-serangoon-mx6cjdoxee1.jpg",
-        "images/03-serangoon-mx6cjkbh7n8.jpg"
       ]
     },
     {
