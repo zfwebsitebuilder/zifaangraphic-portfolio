@@ -419,7 +419,7 @@
       "id": "mettler-toledo-product-inspection-rental-campaign",
       "title": "METTLER TOLEDO - Product Inspection Rental Campaign",
       "client": "METTLER TOLEDO",
-      "category": "Key Visuals",
+      "category": "Campaign",
       "role": "Senior Graphic Designer",
       "year": "2025",
       "description": "Multi-slide B2B digital campaign and visual carousel designed to promote METTLER TOLEDO's flexible rental program for industrial product inspection systems.",
@@ -434,6 +434,29 @@
       "thumbnail": "images/mettler-toledo-ig-mxbtgkehbfq.jpg",
       "images": [
         "images/mettler-toledo-ig-mxbtgpxroqt.jpg"
+      ]
+    },
+    {
+      "id": "sukin-singapore-social-media-product-campaign-visu",
+      "title": "Sukin Singapore - Social Media & Product Campaign Visuals",
+      "client": "Sukin Singapore",
+      "category": "Campaign",
+      "role": "Senior Graphic Designer",
+      "year": "2023",
+      "description": "Series of social media visuals and product showcase layouts for Sukin Australia's Singapore market, highlighting natural skincare ranges, award winners, and targeted skincare solutions.",
+      "challenge": "Maintain visual consistency across diverse product lines (Oil Balancing, Signature, Brightening, Purely Ageless, Suncare, Blemish Control, and Coffee) while keeping each social post visually engaging and clear for fast-scrolling feeds.",
+      "approach": "Built clean, ingredient-led compositions pairing lifestyle portraits and studio product photography with soft botanical tones and structured brand placement. Created distinct visual treatments per range, including dynamic water-splash graphics for the Hydration Elixir, award callout badges for the Glow Night Moisturiser, and clear benefit-driven typography for the anti-ageing Purely Ageless series.",
+      "deliverables": [
+        "Multi-Range Product Showcase Visuals (Oil Balancing, Signature, Coffee)",
+        "Hero Award & Benefit Social Posts (Brightening, Purely Ageless, Suncare)",
+        "Lifestyle & Skincare Routine Social Graphics (Clay Masques, Blemish Control, Micellar Water)",
+        "Digital Ad Adaptations for Singapore Market"
+      ],
+      "thumbnail": "images/sukin-sg-1-my8pcgtzwlo.jpg",
+      "images": [
+        "images/sukin-sg-1-my8pcotbqvt.jpg",
+        "images/sukin-sg-2-my8pcq807v5.jpg",
+        "images/sukin-sg-3-my8pcrktt7n.jpg"
       ]
     },
     {
@@ -603,6 +626,10 @@
     },
     {
       "name": "Annual Report",
+      "enabled": true
+    },
+    {
+      "name": "Campaign",
       "enabled": true
     }
   ]
