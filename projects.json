@@ -3,32 +3,6 @@
   "filterClients": [],
   "projects": [
     {
-      "id": "batik-boutique-songket-inspired-textile-pattern",
-      "title": "Batik Boutique - Songket-Inspired Textile Pattern",
-      "client": "Batik Boutique",
-      "category": "Branding",
-      "role": "Creative Art Director",
-      "year": "2025",
-      "description": "Custom woven-inspired textile patterns and e-commerce campaign visuals for Batik Boutique, translating the brand's geometric logo mark into contemporary apparel designs.",
-      "challenge": "Develop a repeatable textile pattern and digital storefront narrative that honors traditional Malaysian craftsmanship while appealing to modern, everyday fashion buyers.",
-      "approach": "Deconstructed the Batik Boutique icon into rectilinear base components and rebuilt them on a pixelated grid to mimic the geometric weft and warp weaving structure of traditional Songket. Applied the final seamless pattern across multiple colorways (slate blue with periwinkle motifs and warm taupe with cream motifs) on short-sleeved Cuban shirt mockups, paired with direct, artisan-focused e-commerce messaging highlighting authentic handmade batik.",
-      "deliverables": [
-        "Songket-Inspired Geometric Pattern System",
-        "Multi-Colorway Textile Repeats",
-        "Short-Sleeved Batik Shirt Mockup",
-        "E-Commerce Storefront & Collection Copy Direction"
-      ],
-      "thumbnail": "images/batik-boutique-men-shirt-mockup-02-my8nijb2nr6.jpg",
-      "images": [
-        "images/batik-boutique-men-shirt-mockup-01-my8nisfp78f.jpg",
-        "images/batik-boutique-men-shirt-mockup-02-my8niuh4mec.jpg",
-        "images/batik-boutique-wip1-my8nlu7yjy8.jpg",
-        "images/batik-boutique-wip2-my8nlva93hc.jpg",
-        "images/batik-boutique-wip3-my8nlwyfzvq.jpg",
-        "images/batik-boutique-wip4-my8nlylaj3d.jpg"
-      ]
-    },
-    {
       "id": "mcdonalds-brand-refresh",
       "title": "The Music Run - Global Event Rebrand & Visual Identity",
       "client": "Fresh Events Asia",
@@ -387,6 +361,32 @@
       "images": [
         "images/ar-04-mxap4burozy.jpg",
         "images/ar-05-mxap4d2akf5.jpg"
+      ]
+    },
+    {
+      "id": "batik-boutique-songket-inspired-textile-pattern",
+      "title": "Batik Boutique - Songket-Inspired Textile Pattern",
+      "client": "Batik Boutique",
+      "category": "Branding",
+      "role": "Creative Art Director",
+      "year": "2025",
+      "description": "Custom woven-inspired textile patterns and e-commerce campaign visuals for Batik Boutique, translating the brand's geometric logo mark into contemporary apparel designs.",
+      "challenge": "Develop a repeatable textile pattern and digital storefront narrative that honors traditional Malaysian craftsmanship while appealing to modern, everyday fashion buyers.",
+      "approach": "Deconstructed the Batik Boutique icon into rectilinear base components and rebuilt them on a pixelated grid to mimic the geometric weft and warp weaving structure of traditional Songket. Applied the final seamless pattern across multiple colorways (slate blue with periwinkle motifs and warm taupe with cream motifs) on short-sleeved Cuban shirt mockups, paired with direct, artisan-focused e-commerce messaging highlighting authentic handmade batik.",
+      "deliverables": [
+        "Songket-Inspired Geometric Pattern System",
+        "Multi-Colorway Textile Repeats",
+        "Short-Sleeved Batik Shirt Mockup",
+        "E-Commerce Storefront & Collection Copy Direction"
+      ],
+      "thumbnail": "images/batik-boutique-men-shirt-mockup-02-my8nijb2nr6.jpg",
+      "images": [
+        "images/batik-boutique-men-shirt-mockup-01-my8nisfp78f.jpg",
+        "images/batik-boutique-men-shirt-mockup-02-my8niuh4mec.jpg",
+        "images/batik-boutique-wip1-my8nlu7yjy8.jpg",
+        "images/batik-boutique-wip2-my8nlva93hc.jpg",
+        "images/batik-boutique-wip3-my8nlwyfzvq.jpg",
+        "images/batik-boutique-wip4-my8nlylaj3d.jpg"
       ]
     },
     {
