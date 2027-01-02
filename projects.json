@@ -146,6 +146,29 @@
       ]
     },
     {
+      "id": "innovate-ahead-sa-medias-digital-future",
+      "title": "Innovate Ahead: SA Media's Digital Future",
+      "client": "SA Media Canada",
+      "category": "Motion",
+      "role": "Video Concept & Editor",
+      "year": "2025",
+      "description": "A three-part video series created for SA Media Canada covering digital marketing trends, a client success story, and workplace culture. Each video was developed from concept to final edit with a distinct tone tailored to its message.",
+      "challenge": "Present three very different brand stories for SA Media Canada (emerging marketing technology, client transformation, and internal team culture) in a cohesive series without making them feel repetitive or generic.",
+      "approach": "Built a tailored creative direction and editing pace for each piece based on its core theme. \"Digital Marketing Trends\" uses a dynamic, futuristic, and energetic style to spotlight AI, VR, and human-robot collaboration. \"Client Success Story\" shifts to a warm, inspirational, and professional tone that follows a client's business transformation and partnership with SA Media. \"Work-Life Balance at SA Media\" closes the series with a fun, energetic, and uplifting rhythm highlighting how productivity and play create a motivated workplace.",
+      "deliverables": [
+        "Video Concept Development (3-Part Series)",
+        "Video 01: Digital Marketing Trends (AI, VR & Human-Robot Collaboration)",
+        "Video 02: Client Success Story",
+        "Video 03: Work-Life Balance at SA Media"
+      ],
+      "thumbnail": "images/digital-marketing-trends-myej9cwc1q4.jpg",
+      "images": [
+        "https://youtu.be/adJr2HvMRwY",
+        "https://youtu.be/OslzvxFqtRA",
+        "https://youtu.be/Wcao1Pa46w0"
+      ]
+    },
+    {
       "id": "tiktok-social-campaign",
       "title": "Singapore Badminton Open 2024 - Event Branding & Key Visuals",
       "client": "Singapore Badminton Open",
@@ -630,6 +653,10 @@
     },
     {
       "name": "Campaign",
+      "enabled": true
+    },
+    {
+      "name": "Motion",
       "enabled": true
     }
   ]
